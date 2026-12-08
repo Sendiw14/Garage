@@ -71,7 +71,7 @@ public struct StatusChip: View {
 
   public var body: some View {
     Label {
-      Text(title)
+      Text(title).fixedSize(horizontal: false, vertical: true)
     } icon: {
       Image(systemName: systemImage)
     }
