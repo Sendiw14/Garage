@@ -10,13 +10,13 @@ public struct EventStamp: Hashable, Sendable, Comparable {
   public var day: CalendarDay { CalendarDay(occurredAt, in: TimeZone(identifier: zoneID) ?? .gmt) }
 
   public static func < (lhs: EventStamp, rhs: EventStamp) -> Bool {
-    (lhs.occurredAtMillis, lhs.recordedAtMillis, lhs.eventID.uuidString)
-      < (rhs.occurredAtMillis, rhs.recordedAtMillis, rhs.eventID.uuidString)
+    (lhs.occurredAtMillis, lhs.recordedAtMillis, lhs.eventID)
+      < (rhs.occurredAtMillis, rhs.recordedAtMillis, rhs.eventID)
   }
 
   /// Order in which the owner made the entries, used for "latest wins" rules.
   func recordedAfter(_ other: EventStamp) -> Bool {
-    (recordedAtMillis, eventID.uuidString) > (other.recordedAtMillis, other.eventID.uuidString)
+    (recordedAtMillis, eventID) > (other.recordedAtMillis, other.eventID)
   }
 }
 
@@ -80,7 +80,7 @@ public struct VehicleState: Hashable, Sendable {
       if let current = latest[entry.value.taskID], !entry.stamp.recordedAfter(current.stamp) { continue }
       latest[entry.value.taskID] = entry
     }
-    return latest.values.map(\.value).sorted { ($0.name, $0.taskID.uuidString) < ($1.name, $1.taskID.uuidString) }
+    return latest.values.map(\.value).sorted { ($0.name, $0.taskID) < ($1.name, $1.taskID) }
   }
 
   /// Newest first.

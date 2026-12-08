@@ -39,9 +39,11 @@ extension VehicleState {
   public static let recentServiceCount = 3
 
   public var taskSnapshots: [TaskSnapshot] {
-    let readings = readings
-    let services = services
-    return tasks.map { definition in
+    taskSnapshots(readings: readings, services: services)
+  }
+
+  private func taskSnapshots(readings: [OdometerReading], services: [Stamped<ServiceEntry>]) -> [TaskSnapshot] {
+    tasks.map { definition in
       let id = definition.taskID
       let completion = services.first { $0.value.completedTaskIDs.contains(id) }
       var snapshot = TaskSnapshot(definition: definition)
@@ -68,7 +70,9 @@ extension VehicleState {
     }
   }
 
-  public var serviceRecords: [ServiceRecord] {
+  public var serviceRecords: [ServiceRecord] { records(services) }
+
+  private func records(_ services: [Stamped<ServiceEntry>]) -> [ServiceRecord] {
     let names = Dictionary(tasks.map { ($0.taskID, $0.name) }, uniquingKeysWith: { first, _ in first })
     return services.map { entry in
       ServiceRecord(
@@ -81,8 +85,12 @@ extension VehicleState {
   /// Nil until the vehicle has been added.
   public var snapshot: GarageSnapshot? {
     guard let info, let added = vehicles.values.map(\.stamp.occurredAtMillis).min() else { return nil }
+    // Sorting years of history is the expensive part, so do it once.
+    let readings = readings
+    let services = services
     return GarageSnapshot(
-      vehicleID: vehicleID, info: info, addedAtMillis: added, latestReading: latestReading,
-      tasks: taskSnapshots, recentServices: Array(serviceRecords.prefix(Self.recentServiceCount)))
+      vehicleID: vehicleID, info: info, addedAtMillis: added, latestReading: readings.last,
+      tasks: taskSnapshots(readings: readings, services: services),
+      recentServices: records(Array(services.prefix(Self.recentServiceCount))))
   }
 }
