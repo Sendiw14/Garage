@@ -17,7 +17,12 @@ five owners and your approval.
   haptics and sounds in code, Reduce Motion paths, light and dark.
 - [Design system v1](DESIGN_SYSTEM.md), [tiered design plan](DESIGN_TIERS.md) (proposed),
   [device checklist](DEVICE_CHECKLIST.md).
-- `Scripts/ci.sh` runs layering and manifest checks, package tests, lint, a Release build, and unit and UI tests.
+- `Scripts/ci.sh` runs layering and manifest checks, package tests, strict lint, a Release build, unit and UI tests,
+  and a string catalog check.
+- String catalog with plural rules and translator comments, pseudolocalization runs, interruption tests, and
+  golden images of every built screen state ([SCREEN_STATES](SCREEN_STATES.md)). The images found five defects,
+  now fixed: a cancelled load shown as an error, unreadable dark-mode fields, a dead Retry button when a sheet
+  could not read, an unpainted sheet background and a truncated task name.
 
 ## In progress
 
@@ -38,11 +43,10 @@ Nothing.
 
 These are not blocked by hardware. They are not done.
 
-- No string catalog, translator comments or pseudolocalization (D-31).
-- No interruption tests at 25, 50 and 75 percent of the motion sequences (E2E27).
-- Snapshot tests cover tokens only, not each screen state in plan 14.2.
-- Effort estimate not re-baselined (P3).
-- Lint passes with warnings, mostly line length.
+- Screen states that are only partly built (GA01 loading skeleton, empty-state action) or deferred (draft
+  restoration, SH09): [SCREEN_STATES](SCREEN_STATES.md). Also not tested there: smallest text, Reduce Transparency.
+- Effort estimate not re-baselined (P3, D-35). Tell the next session your weekly hours. Nominal work left is at
+  least 39 to 69 person-weeks.
 - Nothing has run on an iOS 26 runtime; only the iOS 27.0 simulator.
 - The sound switch has no Settings screen until M09.
 
@@ -53,4 +57,4 @@ These are not blocked by hardware. They are not done.
 3. Give the findings and your approval of the tiered design plan to the next session.
 4. Fix what the findings show, freeze motion timings, record measurements in `TRACEABILITY.md`.
 5. Only then start M02 (plan 17.3): navigation shell, router, shared surfaces SH01 to SH05 and SH07 to SH10,
-   privacy manifest, fixture catalog. Start with the string catalogs.
+   privacy manifest, fixture catalog, and draft restoration.
