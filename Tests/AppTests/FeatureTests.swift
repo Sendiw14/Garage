@@ -148,6 +148,18 @@ private func readout(_ model: GarageModel) throws -> HeroReadout {
     #expect(model.phase == .failed)
   }
 
+  @Test func cancelledLoadIsNotReportedAsAFailure() async {
+    let model = GarageModel(openStore: {
+      try await Task.sleep(for: .seconds(600))
+      throw CancellationError()
+    })
+    let load = Task { await model.load() }
+    await Task.yield()
+    load.cancel()
+    await load.value
+    #expect(model.phase == .loading)
+  }
+
   @Test(arguments: [(9999, 1, 10_000, true), (9990, 1, 9991, false), (10_000, -1, 9999, true), (5, -1, 4, false)])
   func wheelCarriesToTheNextWheel(start: Int, steps: Int, result: Int, rollover: Bool) {
     let moved = WheelMath.moving(start, steps: steps, place: 1)
@@ -161,6 +173,21 @@ private func readout(_ model: GarageModel) throws -> HeroReadout {
     #expect(WheelMath.places.count == 7)
     #expect(WheelMath.momentumSteps(40, dragged: 2, reduceMotion: false) == 9)
     #expect(WheelMath.momentumSteps(40, dragged: 2, reduceMotion: true) == 1)
+  }
+
+  /// The plural forms come from the app's string catalog (plan 15.2).
+  @Test(arguments: [(1, "day", "1 day to Wash."), (2, "days", "2 days to Wash.")])
+  func dayCountsArePluralised(days: Int, unit: String, sentence: String) {
+    let name = "Wash"
+    #expect(String(localized: "\(days) days to \(name).") == sentence)
+    #expect(String(localized: "\(name) is \(days) days overdue.") == "Wash is \(days) \(unit) overdue.")
+  }
+
+  @Test func spokenDistancesAgreeWithTheNumber() {
+    let english = Locale(identifier: "en_US")
+    #expect(Format.spokenDistance(1, .kilometers, locale: english) == "1 kilometer")
+    #expect(Format.spokenDistance(800, .kilometers, locale: english) == "800 kilometers")
+    #expect(Format.spokenDistance(Decimal(string: "1234.5")!, .miles, locale: english) == "1,234.5 miles")
   }
 
   @Test func typedNumbersFollowTheLocale() {

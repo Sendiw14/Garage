@@ -64,6 +64,19 @@ final class GarageUITests: XCTestCase {
     XCTAssertTrue(numeral.label.hasPrefix("Annual inspection is"), numeral.label)
   }
 
+  /// Plan 14.2, destructive pending: unsaved changes are never dropped without asking.
+  func testCancellingAChangedReadingAsksFirst() {
+    launch()
+    typeReading("45700")
+    app.navigationBars.buttons["Cancel"].tap()
+    let discard = app.buttons["Discard reading"]
+    XCTAssertTrue(discard.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.textFields["odometer.field"].exists, "the sheet stays until the choice is made")
+    discard.tap()
+    XCTAssertTrue(app.textFields["odometer.field"].waitForNonExistence(timeout: 5))
+    XCTAssertEqual(numeral.label, "800 kilometers to Oil change.")
+  }
+
   func testTypedOdometerReadingUpdatesTheNumeral() {
     launch()
     typeReading("45700")
@@ -80,7 +93,8 @@ final class GarageUITests: XCTestCase {
     XCTAssertFalse(save.isEnabled)
     app.buttons["The odometer was replaced"].tap()
     XCTAssertFalse(save.isEnabled, "a reason is required")
-    let reason = app.textFields["odometer.reason"].exists ? app.textFields["odometer.reason"] : app.textViews["odometer.reason"]
+    let field = app.textFields["odometer.reason"]
+    let reason = field.exists ? field : app.textViews["odometer.reason"]
     reason.tap()
     reason.typeText("New cluster")
     XCTAssertTrue(save.isEnabled)

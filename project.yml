@@ -53,12 +53,17 @@ targets:
   GarageTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests/AppTests]
+    sources:
+      - path: Tests/AppTests
+        excludes: [Snapshots]
     dependencies:
       - target: Garage
       - package: GarageDomain
       - package: GarageData
       - package: GarageFeatures
+      - package: GarageGraphics
+      - package: GarageDesign
+      - package: GarageMotion
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
@@ -79,6 +84,11 @@ schemes:
       targets:
         Garage: all
     test:
+      # Snapshot images depend on the language, region and time zone.
+      language: en
+      region: US
+      environmentVariables:
+        TZ: UTC
       targets:
         - GarageTests
         - GarageUITests

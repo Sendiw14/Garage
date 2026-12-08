@@ -9,19 +9,26 @@
 /* Begin PBXBuildFile section */
 		0A25CCB6B605C24733C6EA1B /* GarageUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00074B9FD21C09A1C2EAF2C2 /* GarageUITests.swift */; };
 		0C44BCDF9183350F29DBEE59 /* NotificationLimitSpike.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59FD755304103B4DD86FA9D /* NotificationLimitSpike.swift */; };
+		0F0AB9858723774AF9DA1C44 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A28C20C376D6D960142F3388 /* Localizable.xcstrings */; };
+		1AF8BCB44DB82B2E6BF03469 /* GarageGraphics in Frameworks */ = {isa = PBXBuildFile; productRef = 30B71358A7812EC22C0602F2 /* GarageGraphics */; };
 		2508F64C4D2E3C0C29AA22E8 /* GarageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F86FB0F2564D7EEA26BF4E /* GarageApp.swift */; };
+		2B0E4C55F60524595B0D84D3 /* GarageMotion in Frameworks */ = {isa = PBXBuildFile; productRef = 71359D7B6EDD4A4198E2DF7C /* GarageMotion */; };
 		3DC91908E5CCCCD0057659AE /* GarageDomain in Frameworks */ = {isa = PBXBuildFile; productRef = EF28496E7782E8B44D2379C3 /* GarageDomain */; };
 		42246D5D4E33FB8DAE8736F7 /* GarageData in Frameworks */ = {isa = PBXBuildFile; productRef = 3A213778F6A4CDBCF5C14887 /* GarageData */; };
+		4680DA849CB21ACAE48802ED /* InterruptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE2740FC954A32206CC2F9C /* InterruptionTests.swift */; };
 		4D48124ABE2BCD800362D8A1 /* GarageFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = 82A8B41FE524FAB0F58E8390 /* GarageFeatures */; };
 		6CAE1DDFBE8680C39EB83748 /* FeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C18D0B28E42E68B426CB11 /* FeatureTests.swift */; };
 		788BD0969C518A511080B6B7 /* DebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60EC7747705DCBA189AF7AB2 /* DebugLaunch.swift */; };
 		982D5C090C596CF265E4BF61 /* GarageMotion in Frameworks */ = {isa = PBXBuildFile; productRef = 5DFD96E5B4769684BEFF525E /* GarageMotion */; };
 		9D9858AE3BD0D16E25E26E4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F97B4EE8589F87C9501CA57 /* Assets.xcassets */; };
 		ACADC16E0F8FFC3973FFF396 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB87F37F71AF1DDE45190487 /* ScreenshotTests.swift */; };
+		AEF7172A5937A1C872F9E1C3 /* GarageDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 8EABADDDCDF62F85A7DAF903 /* GarageDesign */; };
 		B1483A5208F0945190A80AA5 /* GarageDomain in Frameworks */ = {isa = PBXBuildFile; productRef = A5C398B49F7EAECFEAC775A6 /* GarageDomain */; };
 		C322AD1B6C93A66142D618B5 /* GarageDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 812D526EAF57E7AD709D375E /* GarageDesign */; };
+		CCC2E384231C382608D18EF8 /* ScreenStateSnapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72A9813F5F6C67468590D28 /* ScreenStateSnapshots.swift */; };
 		DD9BFAFA9CE148A2F64B69F8 /* GarageFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = 49760E549EB320F6160F8B18 /* GarageFeatures */; };
 		DDC264DCA9E4212E5CA46323 /* GarageData in Frameworks */ = {isa = PBXBuildFile; productRef = 3F1BDBDE9F82CEBA29B76615 /* GarageData */; };
+		FC1A4725624E572E3417D9DA /* PseudoLocaleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79369A1BD73C060F0DEC871C /* PseudoLocaleTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,12 +56,16 @@
 		4174349451645BACE072AF1F /* GarageData */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageData; path = Packages/GarageData; sourceTree = SOURCE_ROOT; };
 		4D0D227EAE44F818D4D21C76 /* Garage.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Garage.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		60EC7747705DCBA189AF7AB2 /* DebugLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLaunch.swift; sourceTree = "<group>"; };
+		79369A1BD73C060F0DEC871C /* PseudoLocaleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PseudoLocaleTests.swift; sourceTree = "<group>"; };
 		7D5C99AEE483D88131F9F6DB /* GarageUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GarageUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BE2740FC954A32206CC2F9C /* InterruptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterruptionTests.swift; sourceTree = "<group>"; };
 		8F97B4EE8589F87C9501CA57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9C5DB44FE518C4B81995B7FE /* GarageTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GarageTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A28C20C376D6D960142F3388 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		A3F86FB0F2564D7EEA26BF4E /* GarageApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageApp.swift; sourceTree = "<group>"; };
 		AF50F0CFD3BD495F2E422B9A /* GarageDomain */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageDomain; path = Packages/GarageDomain; sourceTree = SOURCE_ROOT; };
 		B5C18D0B28E42E68B426CB11 /* FeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureTests.swift; sourceTree = "<group>"; };
+		B72A9813F5F6C67468590D28 /* ScreenStateSnapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenStateSnapshots.swift; sourceTree = "<group>"; };
 		C59FD755304103B4DD86FA9D /* NotificationLimitSpike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationLimitSpike.swift; sourceTree = "<group>"; };
 		C8F8BEB1F65332393D506A3C /* GarageFeatures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageFeatures; path = Packages/GarageFeatures; sourceTree = SOURCE_ROOT; };
 		D5CFADD72F6264F52F56566C /* GarageDesign */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageDesign; path = Packages/GarageDesign; sourceTree = SOURCE_ROOT; };
@@ -69,6 +80,9 @@
 				B1483A5208F0945190A80AA5 /* GarageDomain in Frameworks */,
 				DDC264DCA9E4212E5CA46323 /* GarageData in Frameworks */,
 				4D48124ABE2BCD800362D8A1 /* GarageFeatures in Frameworks */,
+				1AF8BCB44DB82B2E6BF03469 /* GarageGraphics in Frameworks */,
+				AEF7172A5937A1C872F9E1C3 /* GarageDesign in Frameworks */,
+				2B0E4C55F60524595B0D84D3 /* GarageMotion in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -105,6 +119,7 @@
 			children = (
 				B5C18D0B28E42E68B426CB11 /* FeatureTests.swift */,
 				C59FD755304103B4DD86FA9D /* NotificationLimitSpike.swift */,
+				B72A9813F5F6C67468590D28 /* ScreenStateSnapshots.swift */,
 			);
 			name = AppTests;
 			path = Tests/AppTests;
@@ -126,6 +141,7 @@
 				8F97B4EE8589F87C9501CA57 /* Assets.xcassets */,
 				A3F86FB0F2564D7EEA26BF4E /* GarageApp.swift */,
 				06592E516CA0EF32766CA7AD /* Info.plist */,
+				A28C20C376D6D960142F3388 /* Localizable.xcstrings */,
 				ECFC14055E53DE051B3F81A0 /* Debug */,
 			);
 			path = App;
@@ -135,6 +151,8 @@
 			isa = PBXGroup;
 			children = (
 				00074B9FD21C09A1C2EAF2C2 /* GarageUITests.swift */,
+				8BE2740FC954A32206CC2F9C /* InterruptionTests.swift */,
+				79369A1BD73C060F0DEC871C /* PseudoLocaleTests.swift */,
 				DB87F37F71AF1DDE45190487 /* ScreenshotTests.swift */,
 			);
 			name = UITests;
@@ -204,6 +222,9 @@
 				A5C398B49F7EAECFEAC775A6 /* GarageDomain */,
 				3F1BDBDE9F82CEBA29B76615 /* GarageData */,
 				82A8B41FE524FAB0F58E8390 /* GarageFeatures */,
+				30B71358A7812EC22C0602F2 /* GarageGraphics */,
+				8EABADDDCDF62F85A7DAF903 /* GarageDesign */,
+				71359D7B6EDD4A4198E2DF7C /* GarageMotion */,
 			);
 			productName = GarageTests;
 			productReference = 9C5DB44FE518C4B81995B7FE /* GarageTests.xctest */;
@@ -276,6 +297,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9D9858AE3BD0D16E25E26E4C /* Assets.xcassets in Resources */,
+				0F0AB9858723774AF9DA1C44 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,6 +310,7 @@
 			files = (
 				6CAE1DDFBE8680C39EB83748 /* FeatureTests.swift in Sources */,
 				0C44BCDF9183350F29DBEE59 /* NotificationLimitSpike.swift in Sources */,
+				CCC2E384231C382608D18EF8 /* ScreenStateSnapshots.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -296,6 +319,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				0A25CCB6B605C24733C6EA1B /* GarageUITests.swift in Sources */,
+				4680DA849CB21ACAE48802ED /* InterruptionTests.swift in Sources */,
+				FC1A4725624E572E3417D9DA /* PseudoLocaleTests.swift in Sources */,
 				ACADC16E0F8FFC3973FFF396 /* ScreenshotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -631,6 +656,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		30B71358A7812EC22C0602F2 /* GarageGraphics */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageGraphics;
+		};
 		3A213778F6A4CDBCF5C14887 /* GarageData */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GarageData;
@@ -647,6 +676,10 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = GarageMotion;
 		};
+		71359D7B6EDD4A4198E2DF7C /* GarageMotion */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageMotion;
+		};
 		812D526EAF57E7AD709D375E /* GarageDesign */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GarageDesign;
@@ -654,6 +687,10 @@
 		82A8B41FE524FAB0F58E8390 /* GarageFeatures */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GarageFeatures;
+		};
+		8EABADDDCDF62F85A7DAF903 /* GarageDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageDesign;
 		};
 		A5C398B49F7EAECFEAC775A6 /* GarageDomain */ = {
 			isa = XCSwiftPackageProductDependency;

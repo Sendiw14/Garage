@@ -18,7 +18,7 @@ for package in GarageDomain GarageData GarageDesign GarageMotion; do
 done
 
 step "Lint"
-swiftlint lint --quiet
+swiftlint lint --quiet --strict
 
 step "Release build (no debug fixtures)"
 xcodegen generate >/dev/null
@@ -29,5 +29,8 @@ step "Unit and UI tests on $simulator"
 rm -rf build/ci.xcresult
 xcodebuild test -project Garage.xcodeproj -scheme Garage -destination "platform=iOS Simulator,name=$simulator" \
   -derivedDataPath build/dd -collect-test-diagnostics never -resultBundlePath build/ci.xcresult -quiet
+
+step "String catalog is current and commented"
+python3 Scripts/sync_strings.py build/dd --check
 
 print "\nCI passed"
