@@ -1,7 +1,9 @@
 import GarageDesign
 import Testing
 
-nonisolated private let textColors: [SemanticColor] = [.ink, .inkSecondary, .accentText, .statusSuccess, .statusWarning, .statusCritical]
+nonisolated private let textColors: [SemanticColor] = [
+  .ink, .inkSecondary, .accentText, .statusSuccess, .statusWarning, .statusCritical,
+]
 
 @Suite struct Tokens {
   @Test(arguments: textColors, [false, true])

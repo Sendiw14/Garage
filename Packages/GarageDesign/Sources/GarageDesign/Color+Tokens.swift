@@ -82,7 +82,8 @@ nonisolated public enum SemanticColor: String, CaseIterable, Sendable {
     case .ink: ColorToken(Primitive.carbon, Primitive.inkDark, highContrast: (Primitive.carbon, Primitive.white))
     case .inkSecondary: ColorToken(Primitive.titaniumText, Primitive.secondaryDark, highContrast: (0x515458, 0xACB2B8))
     case .line: ColorToken(Primitive.titaniumLine, Primitive.titaniumLine, highContrast: (0x505458, 0xAEB2B5))
-    case .accentFill: ColorToken(Primitive.signalOrange, Primitive.signalOrange, highContrast: (Primitive.signalOrange, 0xF9997E))
+    case .accentFill:
+      ColorToken(Primitive.signalOrange, Primitive.signalOrange, highContrast: (Primitive.signalOrange, 0xF9997E))
     case .onAccent: ColorToken(Primitive.carbon, Primitive.carbon)
     case .accentText: ColorToken(Primitive.orangeText, 0xF4592E, highContrast: (0x973216, 0xF9997E))
     case .statusSuccess: ColorToken(Primitive.racingGreen, 0x469C7A, highContrast: (0x136042, 0x73C0A2))

@@ -102,11 +102,17 @@ public enum MaintenanceEngine {
 
     let limits = [distance, time].compactMap(\.self)
     let underlying: TaskStatus =
-      if limits.isEmpty { .unknown }
-      else if limits.contains(where: { $0.remaining < 0 }) { .overdue }
-      else if limits.contains(where: { $0.remaining == 0 }) { .due }
-      else if limits.contains(where: { $0.remaining <= $0.lead }) { .dueSoon }
-      else { .scheduled }
+      if limits.isEmpty {
+        .unknown
+      } else if limits.contains(where: { $0.remaining < 0 }) {
+        .overdue
+      } else if limits.contains(where: { $0.remaining == 0 }) {
+        .due
+      } else if limits.contains(where: { $0.remaining <= $0.lead }) {
+        .dueSoon
+      } else {
+        .scheduled
+      }
 
     var status = underlying
     if task.isNotApplicable {

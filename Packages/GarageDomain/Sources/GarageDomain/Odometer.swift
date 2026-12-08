@@ -39,19 +39,26 @@ public enum OdometerRules {
   public static let jumpWarningMetersPerDay = 1_500_000
 }
 
+private struct RawReading {
+  var stamp: EventStamp
+  var value: DistanceValue
+  var newSegment: Bool
+}
+
 extension VehicleState {
   /// Oldest first.
   public var readings: [OdometerReading] {
     let amended = amendments
-    var raw: [(stamp: EventStamp, value: DistanceValue, newSegment: Bool)] = []
+    var raw: [RawReading] = []
     for entry in odometerEntries.values {
       let id = entry.stamp.eventID
-      raw.append((entry.stamp, amended[id]?.value.reading ?? entry.value.reading, entry.value.startsNewSegment))
+      let value = amended[id]?.value.reading ?? entry.value.reading
+      raw.append(RawReading(stamp: entry.stamp, value: value, newSegment: entry.value.startsNewSegment))
     }
     for entry in serviceEntries.values {
       let id = entry.stamp.eventID
       guard let value = amended[id]?.value.reading ?? entry.value.odometer else { continue }
-      raw.append((entry.stamp, value, false))
+      raw.append(RawReading(stamp: entry.stamp, value: value, newSegment: false))
     }
     raw.sort { $0.stamp < $1.stamp }
 
@@ -100,21 +107,23 @@ extension VehicleState {
       return OdometerEntry(reading: value, source: source, note: note)
 
     case .correctPrevious(let reason):
-      guard !reason.trimmingCharacters(in: .whitespaces).isEmpty else { throw .reasonRequired }
-      guard let previous else { throw .nothingToCorrect }
-      if let earlier = others.last(where: { $0.takenAtMillis < previous.takenAtMillis && $0.segment == previous.segment }),
-        value.meters < earlier.value.meters
-      {
-        throw .lowerThanPrevious(earlier)
-      }
-      return OdometerEntry(
-        reading: value, source: .correction, note: note, corrects: previous.eventID, reason: reason)
+      return try correction(value, of: previous, among: others, reason: reason, note: note)
 
     case .odometerReplaced(let reason):
       guard !reason.trimmingCharacters(in: .whitespaces).isEmpty else { throw .reasonRequired }
       if let later { throw .higherThanLater(later) }
       return OdometerEntry(reading: value, source: source, note: note, startsNewSegment: true, reason: reason)
     }
+  }
+
+  private func correction(
+    _ value: DistanceValue, of previous: OdometerReading?, among others: [OdometerReading], reason: String, note: String
+  ) throws(OdometerIssue) -> OdometerEntry {
+    guard !reason.trimmingCharacters(in: .whitespaces).isEmpty else { throw .reasonRequired }
+    guard let previous else { throw .nothingToCorrect }
+    let earlier = others.last { $0.takenAtMillis < previous.takenAtMillis && $0.segment == previous.segment }
+    if let earlier, value.meters < earlier.value.meters { throw .lowerThanPrevious(earlier) }
+    return OdometerEntry(reading: value, source: .correction, note: note, corrects: previous.eventID, reason: reason)
   }
 
   /// True when the implied average since the previous reading is implausibly high.

@@ -25,11 +25,13 @@ import Testing
           payload = .vehicleAdded(
             VehicleInfo(name: "Car \(index)", bodyType: .sedan, distanceUnit: .kilometers, homeZoneID: "UTC"))
         } else if n <= 10 {
-          let task = TaskDefinition(name: "Task \(n)", distanceInterval: DistanceValue(10_000, .kilometers), monthInterval: 12)
+          let task = TaskDefinition(
+            name: "Task \(n)", distanceInterval: DistanceValue(10_000, .kilometers), monthInterval: 12)
           tasks.append(task.taskID)
           payload = .taskDefined(task)
         } else if n % 20 == 0 {
-          payload = .service(ServiceEntry(completedTaskIDs: [tasks[n % 10]], odometer: DistanceValue(Decimal(n), .kilometers)))
+          payload = .service(
+            ServiceEntry(completedTaskIDs: [tasks[n % 10]], odometer: DistanceValue(Decimal(n), .kilometers)))
         } else {
           payload = .odometer(OdometerEntry(reading: DistanceValue(Decimal(n), .kilometers)))
         }
