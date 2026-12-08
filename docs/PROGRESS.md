@@ -45,8 +45,8 @@ These are not blocked by hardware. They are not done.
 
 - Screen states that are only partly built (GA01 loading skeleton, empty-state action) or deferred (draft
   restoration, SH09): [SCREEN_STATES](SCREEN_STATES.md). Also not tested there: smallest text, Reduce Transparency.
-- Effort estimate not re-baselined (P3, D-35). Tell the next session your weekly hours. Nominal work left is at
-  least 39 to 69 person-weeks.
+- Effort figures not revised from throughput (P3, D-35). At 40 hours a week, at least 39 to 69 weeks of work are
+  left: September 2027 to April 2028 at the earliest. Record weeks actually spent on M02 and revise then.
 - Nothing has run on an iOS 26 runtime; only the iOS 27.0 simulator.
 - The sound switch has no Settings screen until M09.
 

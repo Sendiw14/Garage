@@ -33,7 +33,7 @@ Evidence classes (plan 16.1): F fixture, S simulator, D device, R review, B beta
 | T5 | Vault recovery key, key excluded from sync | M00 decision, M06 |  |  | unverified | Design from plan 10.6 adopted; implementation M06 |
 | P1 | Hero Slice before broad design | M01 | `App/`, `Packages/GarageFeatures` | `GarageUITests` | partially verified | S: GA01, CA08 and CA11 built and driven by UI tests. Physical device and five owners (D, B) not done: Gate 1 open |
 | P2 | Tiered design plan | M01 | `docs/DESIGN_TIERS.md` |  | unverified | Proposed; waiting for your approval (R) |
-| P3 | Re-baseline the estimate after the slice | End of M01 |  |  | blocked | Not re-baselined (D-35). Needs your weekly hours and your own throughput |
+| P3 | Re-baseline the estimate after the slice | End of M01 | `docs/DECISIONS.md` |  | partially verified | Calendar re-computed at 40 hours a week (D-35). Effort not revised: no measured throughput |
 | P4 | Known and unknown table instead of self-scores | Final audit | | | unverified | Not started |
 | P5 | Competitor teardown; portfolio assets | M00, M11 |  |  | blocked | Interviews and teardowns need people and app accounts |
 

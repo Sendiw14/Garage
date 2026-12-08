@@ -52,7 +52,7 @@ Each entry records a choice the plan left open, or a place where the build diffe
 | D-32 | Debug builds read `-garage.motionScale` and stretch motion durations. Release builds ignore it. | An interruption at 25, 50 or 75 percent of a sub-second sequence cannot be aimed reliably from a UI test at real speed. |
 | D-33 | Screen state snapshots are an in-house test: render in a window, compare with a stored PNG, fail above 0.2 percent changed pixels. | Plan 11.8 allows no third-party runtime dependency and the check needs about 80 lines. Images are specific to one iOS version and screen size. |
 | D-34 | `ServiceSheet` and `OdometerSheet` take optional initial state in their initializers. | Lets a test open a sheet in an error, saved or invalid state without driving it by hand. |
-| D-35 | The effort estimate in plan 17.3 is not re-baselined. M00 and M01 were built by an AI agent, which measures nothing about your throughput, and your weekly hours are unknown. | Plan 17.3 asks for a revision from measured throughput. A number invented here would look measured. Nominal work left is at least 39 to 69 person-weeks (47 to 82 less M00 and M01, which are not finished). |
+| D-35 | The effort figures in plan 17.3 stand. Calendar time is planned at 40 hours a week: at least 39 to 69 weeks of work left from 2026-12-09, so no earlier than September 2027 to April 2028. | No throughput has been measured: an AI agent built M00 and M01, which says nothing about a person's pace. 39 to 69 is 47 to 82 person-weeks less all of M00 and M01, though both are unfinished. It excludes M12, leave, and waiting on people or App Review. Revise after M02 from actual weeks spent. |
 
 ## Security target (plan 12.4)
 
