@@ -30,11 +30,13 @@ nonisolated public enum MotionToken: String, CaseIterable, Sendable {
   public static let relightReturn = 0.40
 
   public var animation: Animation {
-    switch shape {
-    case .spring(let duration, let bounce): .spring(duration: duration, bounce: bounce)
-    case .bezier(let x1, let y1, let x2, let y2, let duration): .timingCurve(x1, y1, x2, y2, duration: duration)
-    case .easeOut(let duration): .easeOut(duration: duration)
-    case .easeInOut(let duration): .easeInOut(duration: duration)
+    let pace = MotionPace.scale
+    return switch shape {
+    case .spring(let duration, let bounce): .spring(duration: duration * pace, bounce: bounce)
+    case .bezier(let x1, let y1, let x2, let y2, let duration):
+      .timingCurve(x1, y1, x2, y2, duration: duration * pace)
+    case .easeOut(let duration): .easeOut(duration: duration * pace)
+    case .easeInOut(let duration): .easeInOut(duration: duration * pace)
     }
   }
 
@@ -42,6 +44,16 @@ nonisolated public enum MotionToken: String, CaseIterable, Sendable {
   public func animation(reduceMotion: Bool) -> Animation {
     reduceMotion ? MotionToken.fade.animation : animation
   }
+}
+
+/// Slows every sequence so a UI test can interrupt it part of the way through (plan 6.8).
+nonisolated public enum MotionPace {
+  #if DEBUG
+    /// Set with the launch argument `-garage.motionScale 8`.
+    public static let scale = max(UserDefaults.standard.double(forKey: "garage.motionScale"), 1)
+  #else
+    public static let scale = 1.0
+  #endif
 }
 
 nonisolated public enum MotionDistance {

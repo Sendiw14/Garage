@@ -14,7 +14,7 @@ nonisolated public struct MotionTimeline: Hashable, Sendable {
 
   /// Seconds from the start of the sequence to the named step.
   public func delay(_ step: String) -> Double {
-    Double(steps.first { $0.name == step }?.offset ?? 0) / 1000
+    Double(steps.first { $0.name == step }?.offset ?? 0) / 1000 * MotionPace.scale
   }
 
   public static let firstReveal = MotionTimeline(
