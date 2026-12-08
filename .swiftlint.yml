@@ -1,0 +1,10 @@
+# Style: two-space indent and trailing commas, as Xcode formats it.
+included: [App, Packages, Tests]
+excluded: ["**/.build", "Packages/*/.build"]
+disabled_rules:
+  - trailing_comma
+  - identifier_name # short names are used for geometry and tuple values
+  - opening_brace # multi-line conditions put the brace on its own line
+line_length:
+  warning: 124
+  error: 160
