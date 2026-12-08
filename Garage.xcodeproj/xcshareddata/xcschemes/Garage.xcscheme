@@ -55,6 +55,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "722A96A22D0FF1FDCC6B192B"
+               BuildableName = "GarageUITests.xctest"
+               BlueprintName = "GarageUITests"
+               ReferencedContainer = "container:Garage.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "GarageDomainTests"
                BuildableName = "GarageDomainTests"
                BlueprintName = "GarageDomainTests"
@@ -70,6 +81,28 @@
                BuildableName = "GarageDataTests"
                BlueprintName = "GarageDataTests"
                ReferencedContainer = "container:Packages/GarageData">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "GarageDesignTests"
+               BuildableName = "GarageDesignTests"
+               BlueprintName = "GarageDesignTests"
+               ReferencedContainer = "container:Packages/GarageDesign">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "GarageMotionTests"
+               BuildableName = "GarageMotionTests"
+               BlueprintName = "GarageMotionTests"
+               ReferencedContainer = "container:Packages/GarageMotion">
             </BuildableReference>
          </TestableReference>
       </Testables>

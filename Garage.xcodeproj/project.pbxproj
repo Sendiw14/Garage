@@ -7,11 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0A25CCB6B605C24733C6EA1B /* GarageUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00074B9FD21C09A1C2EAF2C2 /* GarageUITests.swift */; };
 		0C44BCDF9183350F29DBEE59 /* NotificationLimitSpike.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59FD755304103B4DD86FA9D /* NotificationLimitSpike.swift */; };
 		2508F64C4D2E3C0C29AA22E8 /* GarageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F86FB0F2564D7EEA26BF4E /* GarageApp.swift */; };
 		3DC91908E5CCCCD0057659AE /* GarageDomain in Frameworks */ = {isa = PBXBuildFile; productRef = EF28496E7782E8B44D2379C3 /* GarageDomain */; };
 		42246D5D4E33FB8DAE8736F7 /* GarageData in Frameworks */ = {isa = PBXBuildFile; productRef = 3A213778F6A4CDBCF5C14887 /* GarageData */; };
+		4D48124ABE2BCD800362D8A1 /* GarageFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = 82A8B41FE524FAB0F58E8390 /* GarageFeatures */; };
+		6CAE1DDFBE8680C39EB83748 /* FeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C18D0B28E42E68B426CB11 /* FeatureTests.swift */; };
+		788BD0969C518A511080B6B7 /* DebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60EC7747705DCBA189AF7AB2 /* DebugLaunch.swift */; };
+		982D5C090C596CF265E4BF61 /* GarageMotion in Frameworks */ = {isa = PBXBuildFile; productRef = 5DFD96E5B4769684BEFF525E /* GarageMotion */; };
+		9D9858AE3BD0D16E25E26E4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F97B4EE8589F87C9501CA57 /* Assets.xcassets */; };
+		ACADC16E0F8FFC3973FFF396 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB87F37F71AF1DDE45190487 /* ScreenshotTests.swift */; };
 		B1483A5208F0945190A80AA5 /* GarageDomain in Frameworks */ = {isa = PBXBuildFile; productRef = A5C398B49F7EAECFEAC775A6 /* GarageDomain */; };
+		C322AD1B6C93A66142D618B5 /* GarageDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 812D526EAF57E7AD709D375E /* GarageDesign */; };
+		DD9BFAFA9CE148A2F64B69F8 /* GarageFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = 49760E549EB320F6160F8B18 /* GarageFeatures */; };
+		DDC264DCA9E4212E5CA46323 /* GarageData in Frameworks */ = {isa = PBXBuildFile; productRef = 3F1BDBDE9F82CEBA29B76615 /* GarageData */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -22,16 +32,33 @@
 			remoteGlobalIDString = 0369170BECB297C21810E7E5;
 			remoteInfo = Garage;
 		};
+		953BA4C5A99394D37FA36EE1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C63669962B4240450A7A0AFB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0369170BECB297C21810E7E5;
+			remoteInfo = Garage;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		00074B9FD21C09A1C2EAF2C2 /* GarageUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageUITests.swift; sourceTree = "<group>"; };
 		06592E516CA0EF32766CA7AD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		158EED243BCA9C76AA89EE46 /* GarageMotion */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageMotion; path = Packages/GarageMotion; sourceTree = SOURCE_ROOT; };
+		169C5775EF84C19755C1CD44 /* GarageGraphics */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageGraphics; path = Packages/GarageGraphics; sourceTree = SOURCE_ROOT; };
 		4174349451645BACE072AF1F /* GarageData */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageData; path = Packages/GarageData; sourceTree = SOURCE_ROOT; };
 		4D0D227EAE44F818D4D21C76 /* Garage.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Garage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		60EC7747705DCBA189AF7AB2 /* DebugLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLaunch.swift; sourceTree = "<group>"; };
+		7D5C99AEE483D88131F9F6DB /* GarageUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GarageUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F97B4EE8589F87C9501CA57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9C5DB44FE518C4B81995B7FE /* GarageTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GarageTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3F86FB0F2564D7EEA26BF4E /* GarageApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageApp.swift; sourceTree = "<group>"; };
 		AF50F0CFD3BD495F2E422B9A /* GarageDomain */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageDomain; path = Packages/GarageDomain; sourceTree = SOURCE_ROOT; };
+		B5C18D0B28E42E68B426CB11 /* FeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureTests.swift; sourceTree = "<group>"; };
 		C59FD755304103B4DD86FA9D /* NotificationLimitSpike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationLimitSpike.swift; sourceTree = "<group>"; };
+		C8F8BEB1F65332393D506A3C /* GarageFeatures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageFeatures; path = Packages/GarageFeatures; sourceTree = SOURCE_ROOT; };
+		D5CFADD72F6264F52F56566C /* GarageDesign */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GarageDesign; path = Packages/GarageDesign; sourceTree = SOURCE_ROOT; };
+		DB87F37F71AF1DDE45190487 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,6 +67,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1483A5208F0945190A80AA5 /* GarageDomain in Frameworks */,
+				DDC264DCA9E4212E5CA46323 /* GarageData in Frameworks */,
+				4D48124ABE2BCD800362D8A1 /* GarageFeatures in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -49,6 +78,9 @@
 			files = (
 				3DC91908E5CCCCD0057659AE /* GarageDomain in Frameworks */,
 				42246D5D4E33FB8DAE8736F7 /* GarageData in Frameworks */,
+				C322AD1B6C93A66142D618B5 /* GarageDesign in Frameworks */,
+				982D5C090C596CF265E4BF61 /* GarageMotion in Frameworks */,
+				DD9BFAFA9CE148A2F64B69F8 /* GarageFeatures in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,7 +91,11 @@
 			isa = PBXGroup;
 			children = (
 				4174349451645BACE072AF1F /* GarageData */,
+				D5CFADD72F6264F52F56566C /* GarageDesign */,
 				AF50F0CFD3BD495F2E422B9A /* GarageDomain */,
+				C8F8BEB1F65332393D506A3C /* GarageFeatures */,
+				169C5775EF84C19755C1CD44 /* GarageGraphics */,
+				158EED243BCA9C76AA89EE46 /* GarageMotion */,
 			);
 			path = Packages;
 			sourceTree = "<group>";
@@ -67,6 +103,7 @@
 		43EDB0D1633716117CAA7822 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
+				B5C18D0B28E42E68B426CB11 /* FeatureTests.swift */,
 				C59FD755304103B4DD86FA9D /* NotificationLimitSpike.swift */,
 			);
 			name = AppTests;
@@ -78,6 +115,7 @@
 			children = (
 				4D0D227EAE44F818D4D21C76 /* Garage.app */,
 				9C5DB44FE518C4B81995B7FE /* GarageTests.xctest */,
+				7D5C99AEE483D88131F9F6DB /* GarageUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,10 +123,30 @@
 		68DFC21694413709CEF5CD5B /* App */ = {
 			isa = PBXGroup;
 			children = (
+				8F97B4EE8589F87C9501CA57 /* Assets.xcassets */,
 				A3F86FB0F2564D7EEA26BF4E /* GarageApp.swift */,
 				06592E516CA0EF32766CA7AD /* Info.plist */,
+				ECFC14055E53DE051B3F81A0 /* Debug */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		B1D13D6A937D9F84376029D4 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				00074B9FD21C09A1C2EAF2C2 /* GarageUITests.swift */,
+				DB87F37F71AF1DDE45190487 /* ScreenshotTests.swift */,
+			);
+			name = UITests;
+			path = Tests/UITests;
+			sourceTree = "<group>";
+		};
+		ECFC14055E53DE051B3F81A0 /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+				60EC7747705DCBA189AF7AB2 /* DebugLaunch.swift */,
+			);
+			path = Debug;
 			sourceTree = "<group>";
 		};
 		EE44DBF31F714A68772136B7 = {
@@ -97,6 +155,7 @@
 				68DFC21694413709CEF5CD5B /* App */,
 				43EDB0D1633716117CAA7822 /* AppTests */,
 				3D68B896EDD2D1E5F442BD8D /* Packages */,
+				B1D13D6A937D9F84376029D4 /* UITests */,
 				61C34027C8B73C962192322F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,6 +168,7 @@
 			buildConfigurationList = 36D2164683A5EF9FCE24AEDA /* Build configuration list for PBXNativeTarget "Garage" */;
 			buildPhases = (
 				A0201BD38F89ACE1F83667C2 /* Sources */,
+				4227146B4775A0AEC883B018 /* Resources */,
 				F61673EA3AD1EBDD77520B01 /* Frameworks */,
 			);
 			buildRules = (
@@ -119,6 +179,9 @@
 			packageProductDependencies = (
 				EF28496E7782E8B44D2379C3 /* GarageDomain */,
 				3A213778F6A4CDBCF5C14887 /* GarageData */,
+				812D526EAF57E7AD709D375E /* GarageDesign */,
+				5DFD96E5B4769684BEFF525E /* GarageMotion */,
+				49760E549EB320F6160F8B18 /* GarageFeatures */,
 			);
 			productName = Garage;
 			productReference = 4D0D227EAE44F818D4D21C76 /* Garage.app */;
@@ -139,10 +202,30 @@
 			name = GarageTests;
 			packageProductDependencies = (
 				A5C398B49F7EAECFEAC775A6 /* GarageDomain */,
+				3F1BDBDE9F82CEBA29B76615 /* GarageData */,
+				82A8B41FE524FAB0F58E8390 /* GarageFeatures */,
 			);
 			productName = GarageTests;
 			productReference = 9C5DB44FE518C4B81995B7FE /* GarageTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		722A96A22D0FF1FDCC6B192B /* GarageUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A52C8F68F44320169AFC74AA /* Build configuration list for PBXNativeTarget "GarageUITests" */;
+			buildPhases = (
+				7589FC07C1F638975D2B8AF9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				48E8847D23B331B2D9975DA7 /* PBXTargetDependency */,
+			);
+			name = GarageUITests;
+			packageProductDependencies = (
+			);
+			productName = GarageUITests;
+			productReference = 7D5C99AEE483D88131F9F6DB /* GarageUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -153,6 +236,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					722A96A22D0FF1FDCC6B192B = {
+						TestTargetID = 0369170BECB297C21810E7E5;
+					};
 				};
 			};
 			buildConfigurationList = 5E3EA593E1536BC9933A769C /* Build configuration list for PBXProject "Garage" */;
@@ -166,7 +252,11 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				DFD443E3E83B5BF103460EB0 /* XCLocalSwiftPackageReference "Packages/GarageData" */,
+				B4569E12DC6CE9F44163FF92 /* XCLocalSwiftPackageReference "Packages/GarageDesign" */,
 				A2ECBC82366FBE1D7349A4B3 /* XCLocalSwiftPackageReference "Packages/GarageDomain" */,
+				6D77BB9B1DBE9F0E554E683B /* XCLocalSwiftPackageReference "Packages/GarageFeatures" */,
+				253325F8C0FDA3F7FADECDF6 /* XCLocalSwiftPackageReference "Packages/GarageGraphics" */,
+				3451C19D1AEBB83A85947002 /* XCLocalSwiftPackageReference "Packages/GarageMotion" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 61C34027C8B73C962192322F /* Products */;
@@ -175,16 +265,38 @@
 			targets = (
 				0369170BECB297C21810E7E5 /* Garage */,
 				0CCF42353BC0C732D02A664F /* GarageTests */,
+				722A96A22D0FF1FDCC6B192B /* GarageUITests */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4227146B4775A0AEC883B018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9D9858AE3BD0D16E25E26E4C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		00241B6AD2E5E41FE6BE09C9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6CAE1DDFBE8680C39EB83748 /* FeatureTests.swift in Sources */,
 				0C44BCDF9183350F29DBEE59 /* NotificationLimitSpike.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7589FC07C1F638975D2B8AF9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A25CCB6B605C24733C6EA1B /* GarageUITests.swift in Sources */,
+				ACADC16E0F8FFC3973FFF396 /* ScreenshotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -192,6 +304,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				788BD0969C518A511080B6B7 /* DebugLaunch.swift in Sources */,
 				2508F64C4D2E3C0C29AA22E8 /* GarageApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -204,9 +317,32 @@
 			target = 0369170BECB297C21810E7E5 /* Garage */;
 			targetProxy = 06D579404EEA358F05B979F2 /* PBXContainerItemProxy */;
 		};
+		48E8847D23B331B2D9975DA7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0369170BECB297C21810E7E5 /* Garage */;
+			targetProxy = 953BA4C5A99394D37FA36EE1 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		02E723F87219C39F22D1F6B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sendiw.GarageUITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Garage;
+			};
+			name = Debug;
+		};
 		1501E9EF2F121BE5F7B8340B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -285,6 +421,24 @@
 				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		43934484B73A5D208B7E7B77 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sendiw.GarageUITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Garage;
 			};
 			name = Release;
 		};
@@ -438,12 +592,37 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		A52C8F68F44320169AFC74AA /* Build configuration list for PBXNativeTarget "GarageUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02E723F87219C39F22D1F6B9 /* Debug */,
+				43934484B73A5D208B7E7B77 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		253325F8C0FDA3F7FADECDF6 /* XCLocalSwiftPackageReference "Packages/GarageGraphics" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GarageGraphics;
+		};
+		3451C19D1AEBB83A85947002 /* XCLocalSwiftPackageReference "Packages/GarageMotion" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GarageMotion;
+		};
+		6D77BB9B1DBE9F0E554E683B /* XCLocalSwiftPackageReference "Packages/GarageFeatures" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GarageFeatures;
+		};
 		A2ECBC82366FBE1D7349A4B3 /* XCLocalSwiftPackageReference "Packages/GarageDomain" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/GarageDomain;
+		};
+		B4569E12DC6CE9F44163FF92 /* XCLocalSwiftPackageReference "Packages/GarageDesign" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GarageDesign;
 		};
 		DFD443E3E83B5BF103460EB0 /* XCLocalSwiftPackageReference "Packages/GarageData" */ = {
 			isa = XCLocalSwiftPackageReference;
@@ -455,6 +634,26 @@
 		3A213778F6A4CDBCF5C14887 /* GarageData */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GarageData;
+		};
+		3F1BDBDE9F82CEBA29B76615 /* GarageData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageData;
+		};
+		49760E549EB320F6160F8B18 /* GarageFeatures */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageFeatures;
+		};
+		5DFD96E5B4769684BEFF525E /* GarageMotion */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageMotion;
+		};
+		812D526EAF57E7AD709D375E /* GarageDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageDesign;
+		};
+		82A8B41FE524FAB0F58E8390 /* GarageFeatures */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GarageFeatures;
 		};
 		A5C398B49F7EAECFEAC775A6 /* GarageDomain */ = {
 			isa = XCSwiftPackageProductDependency;
