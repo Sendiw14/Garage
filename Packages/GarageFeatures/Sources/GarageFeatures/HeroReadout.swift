@@ -28,7 +28,7 @@ public struct HeroReadout: Hashable, Sendable {
         value = shown
         unit = preferred.symbol
         caption = String(localized: "on the odometer")
-        spoken = String(localized: "Odometer \(Format.number(shown)) \(Format.spoken(preferred)).")
+        spoken = String(localized: "Odometer \(Format.spokenDistance(shown, preferred)).")
       } else {
         kind = .unknown
         value = nil
@@ -49,20 +49,24 @@ public struct HeroReadout: Hashable, Sendable {
       let shown = DistanceValue.display(meters: abs(meters), in: taskUnit)
       kind = meters < 0 ? .overdue : .dueIn
       value = shown
-      unit = meters < 0 ? String(localized: "\(taskUnit.symbol) overdue") : taskUnit.symbol
+      unit = meters < 0 ? String(localized: "hero.unit.distanceOverdue \(taskUnit.symbol)") : taskUnit.symbol
       spoken =
         meters < 0
-        ? String(localized: "\(name) is \(Format.number(shown)) \(Format.spoken(taskUnit)) overdue.")
-        : String(localized: "\(Format.number(shown)) \(Format.spoken(taskUnit)) to \(name).")
+        ? String(localized: "\(name) is \(Format.spokenDistance(shown, taskUnit)) overdue.")
+        : String(localized: "\(Format.spokenDistance(shown, taskUnit)) to \(name).")
     case .days(let days):
       kind = days < 0 ? .overdue : .dueIn
       value = Decimal(abs(days))
-      let word = abs(days) == 1 ? String(localized: "day") : String(localized: "days")
-      unit = days < 0 ? String(localized: "\(word) overdue") : word
+      // The unit labels do not show the number, so the catalog cannot pluralise them: two keys each.
+      let one = abs(days) == 1
+      unit =
+        days < 0
+        ? one ? String(localized: "hero.unit.dayOverdue") : String(localized: "hero.unit.daysOverdue")
+        : one ? String(localized: "hero.unit.day") : String(localized: "hero.unit.days")
       spoken =
         days < 0
-        ? String(localized: "\(name) is \(abs(days)) \(word) overdue.")
-        : days == 0 ? String(localized: "\(name) is due today.") : String(localized: "\(days) \(word) to \(name).")
+        ? String(localized: "\(name) is \(abs(days)) days overdue.")
+        : days == 0 ? String(localized: "\(name) is due today.") : String(localized: "\(days) days to \(name).")
     }
     caption = name
   }

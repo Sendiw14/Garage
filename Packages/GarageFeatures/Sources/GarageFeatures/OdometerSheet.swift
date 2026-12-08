@@ -18,13 +18,21 @@ struct OdometerSheet: View {
   @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
   @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
 
+  /// The optional values start the sheet in a given state, for snapshot tests (plan 16.6).
+  init(model: GarageModel, vehicleID: UUID, form: OdometerForm? = nil, failure: LocalizedStringKey? = nil) {
+    self.model = model
+    self.vehicleID = vehicleID
+    _form = State(initialValue: form)
+    _failure = State(initialValue: failure)
+  }
+
   var body: some View {
     NavigationStack {
       ScrollView {
         if let form {
           content(form).padding(Spacing.inset)
         } else if let failure {
-          Text(failure).padding(Spacing.inset)
+          Text(failure).padding(Spacing.inset).frame(maxWidth: .infinity)
         }
       }
       .background(.garageBackground)
@@ -42,8 +50,8 @@ struct OdometerSheet: View {
           }
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button(failure == nil ? "Save" : "Retry") { Task { await save() } }
-            .disabled(form?.canSave != true || isSaving)
+          Button(failure == nil ? "Save" : "Retry") { Task { form == nil ? await load() : await save() } }
+            .disabled(form.map { !$0.canSave || isSaving } ?? (failure == nil))
             .accessibilityIdentifier("odometer.save")
             .tint(.ink)
         }
@@ -61,8 +69,9 @@ struct OdometerSheet: View {
       // Assistive technologies start in the numeric field.
       form.isTyping = voiceOver || switchControl
       self.form = form
+      failure = nil
     } catch {
-      failure = "The odometer history could not be read."
+      failure = "The odometer history could not be read. Nothing was changed."
     }
   }
 
@@ -89,7 +98,9 @@ struct OdometerSheet: View {
         OdometerWheel(tenths: $form.tenths, unit: form.unit)
       }
 
-      Button(form.isTyping ? "Use the wheel" : "Type the reading", systemImage: form.isTyping ? "dial.medium" : "keyboard") {
+      Button(
+        form.isTyping ? "Use the wheel" : "Type the reading", systemImage: form.isTyping ? "dial.medium" : "keyboard"
+      ) {
         form.isTyping.toggle()
         fieldFocused = form.isTyping
       }
@@ -99,7 +110,9 @@ struct OdometerSheet: View {
       details(form)
       if form.conflictingReading != nil { correction(form) }
       if form.isLargeJump {
-        Label("That is more than 1,500 km a day since the last reading. Check it before saving.", systemImage: "exclamationmark.circle")
+        Label(
+          "That is more than 1,500 km a day since the last reading. Check it before saving.",
+          systemImage: "exclamationmark.circle")
           .font(.subheadline)
           .foregroundStyle(.statusWarning)
           .accessibilityIdentifier("odometer.jumpWarning")
@@ -140,10 +153,12 @@ struct OdometerSheet: View {
       choiceButton("The odometer was replaced", .replaced, form: form)
       if form.choice != nil {
         TextField("Reason (required)", text: $form.reason, axis: .vertical)
-          .textFieldStyle(.roundedBorder)
+          .padding(Spacing.m)
+          .background(.surface, in: .rect(cornerRadius: Radius.standard))
           .accessibilityIdentifier("odometer.reason")
         if case .lowerThanPrevious(let earlier) = form.issue, form.choice == .correctPrevious {
-          problem("It is also lower than an earlier reading of \(Format.distance(earlier.value)), which cannot be corrected here yet.")
+          let value = Format.distance(earlier.value)
+          problem("It is also lower than an earlier reading of \(value), which cannot be corrected here yet.")
         }
       }
     }
@@ -172,11 +187,11 @@ struct OdometerSheet: View {
     do {
       try await model.save(try form.draft())
       savedCount += 1
-      AccessibilityNotification.Announcement("Odometer saved").post()
+      AccessibilityNotification.Announcement(String(localized: "Odometer saved")).post()
       dismiss()
     } catch {
       failure = "The reading was not saved. Your entry is still here; try again."
-      AccessibilityNotification.Announcement("The reading was not saved").post()
+      AccessibilityNotification.Announcement(String(localized: "The reading was not saved")).post()
       UINotificationFeedbackGenerator().notificationOccurred(.error)
     }
   }

@@ -46,7 +46,8 @@ public final class GarageModel {
       }
       phase = .ready
     } catch {
-      phase = .failed
+      // A cancelled load is not a store that cannot open.
+      if !Task.isCancelled { phase = .failed }
     }
   }
 

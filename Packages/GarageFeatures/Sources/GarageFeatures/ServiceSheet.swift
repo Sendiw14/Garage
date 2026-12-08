@@ -26,6 +26,20 @@ struct ServiceSheet: View {
     var areas: Set<MaintenanceArea>
   }
 
+  /// The optional values start the sheet in a given state, for snapshot tests (plan 16.6).
+  init(
+    model: GarageModel, vehicleID: UUID, preselected: UUID?, form: ServiceForm? = nil, saved: Saved? = nil,
+    failure: LocalizedStringKey? = nil, showsProblems: Bool = false
+  ) {
+    self.model = model
+    self.vehicleID = vehicleID
+    self.preselected = preselected
+    _form = State(initialValue: form)
+    _saved = State(initialValue: saved)
+    _failure = State(initialValue: failure)
+    _showsProblems = State(initialValue: showsProblems)
+  }
+
   var body: some View {
     NavigationStack {
       Group {
@@ -56,8 +70,8 @@ struct ServiceSheet: View {
             }
           }
           ToolbarItem(placement: .confirmationAction) {
-            Button(failure == nil ? "Save" : "Retry") { Task { await save() } }
-              .disabled(form == nil || isSaving)
+            Button(failure == nil ? "Save" : "Retry") { Task { form == nil ? await load() : await save() } }
+              .disabled(form == nil ? failure == nil : isSaving)
               .accessibilityIdentifier("service.save")
               .tint(.ink)
           }
@@ -78,77 +92,106 @@ struct ServiceSheet: View {
       form = ServiceForm(
         vehicle: vehicle, state: try await model.state(for: vehicleID), now: model.now(), preselected: preselected,
         currency: Locale.current.currency?.identifier ?? "USD")
+      failure = nil
     } catch {
-      failure = "The service history could not be read."
+      failure = "The service history could not be read. Nothing was changed."
     }
   }
 
-  @ViewBuilder
   private func fields(_ form: ServiceForm) -> some View {
-    @Bindable var form = form
     Form {
-      if let failure {
-        Section {
-          Label(failure, systemImage: "exclamationmark.triangle.fill")
-            .foregroundStyle(.statusCritical)
-            .accessibilityIdentifier("service.failure")
-        }
+      Group {
+        problemSections(form)
+        readingSection(form)
+        if !form.tasks.isEmpty { taskSection(form) }
+        costSection(form)
+        notesSection(form)
       }
-      if showsProblems, !form.problems.isEmpty {
-        Section("Fix before saving") {
-          ForEach(form.problems, id: \.self) { problem in
-            Label(message(problem), systemImage: "exclamationmark.triangle.fill").foregroundStyle(.statusCritical)
-          }
-        }
-      }
-      Section {
-        DatePicker("Date", selection: $form.date, in: ...form.openedAt, displayedComponents: .date)
-        LabeledContent("Odometer (\(form.vehicle.info.distanceUnit.symbol))") {
-          TextField("Not recorded", text: $form.odometerText)
-            .keyboardType(.decimalPad)
-            .multilineTextAlignment(.trailing)
-            .accessibilityIdentifier("service.odometer")
-        }
-        if form.isLargeJump {
-          Label("That is more than 1,500 km a day since the last reading. Check it before saving.", systemImage: "exclamationmark.circle")
-            .foregroundStyle(.statusWarning)
-        }
-      }
-      if !form.tasks.isEmpty {
-        Section {
-          ForEach(form.tasks, id: \.taskID) { task in
-            Toggle(task.name, isOn: Binding(
-              get: { form.selectedTasks.contains(task.taskID) },
-              set: { on in
-                if on { form.selectedTasks.insert(task.taskID) } else { form.selectedTasks.remove(task.taskID) }
-              }))
-              .tint(.statusSuccess)
-          }
-        } header: {
-          header("Completed tasks")
-        }
-      }
-      Section {
-        TextField("Amount", text: $form.costText)
-          .keyboardType(.decimalPad)
-          .accessibilityLabel("Cost amount")
-          .accessibilityIdentifier("service.cost")
-        Picker("Currency", selection: $form.currency) {
-          ForEach(Locale.commonISOCurrencyCodes, id: \.self) { Text($0).tag($0) }
-        }
-        .pickerStyle(.navigationLink)
-      } header: {
-        header("Cost")
-      }
-      Section {
-        TextField("What was done", text: $form.notes, axis: .vertical)
-          .lineLimit(3...8)
-          .accessibilityIdentifier("service.notes")
-      } header: {
-        header("Notes")
-      }
+      .listRowBackground(Color.surface)
     }
     .scrollContentBackground(.hidden)
+  }
+
+  @ViewBuilder
+  private func problemSections(_ form: ServiceForm) -> some View {
+    if let failure {
+      Section {
+        Label(failure, systemImage: "exclamationmark.triangle.fill")
+          .foregroundStyle(.statusCritical)
+          .accessibilityIdentifier("service.failure")
+      }
+    }
+    if showsProblems, !form.problems.isEmpty {
+      Section {
+        ForEach(form.problems, id: \.self) { problem in
+          Label(message(problem), systemImage: "exclamationmark.triangle.fill").foregroundStyle(.statusCritical)
+        }
+      } header: {
+        header("Fix before saving")
+      }
+    }
+  }
+
+  private func readingSection(_ form: ServiceForm) -> some View {
+    @Bindable var form = form
+    return Section {
+      DatePicker("Date", selection: $form.date, in: ...form.openedAt, displayedComponents: .date)
+      LabeledContent("Odometer (\(form.vehicle.info.distanceUnit.symbol))") {
+        TextField("Not recorded", text: $form.odometerText)
+          .keyboardType(.decimalPad)
+          .multilineTextAlignment(.trailing)
+          .accessibilityIdentifier("service.odometer")
+      }
+      if form.isLargeJump {
+        Label(
+          "That is more than 1,500 km a day since the last reading. Check it before saving.",
+          systemImage: "exclamationmark.circle"
+        )
+        .foregroundStyle(.statusWarning)
+      }
+    }
+  }
+
+  private func taskSection(_ form: ServiceForm) -> some View {
+    Section {
+      ForEach(form.tasks, id: \.taskID) { task in
+        Toggle(task.name, isOn: Binding(
+          get: { form.selectedTasks.contains(task.taskID) },
+          set: { on in
+            if on { form.selectedTasks.insert(task.taskID) } else { form.selectedTasks.remove(task.taskID) }
+          }))
+          .tint(.statusSuccess)
+      }
+    } header: {
+      header("Completed tasks")
+    }
+  }
+
+  private func costSection(_ form: ServiceForm) -> some View {
+    @Bindable var form = form
+    return Section {
+      TextField("Amount", text: $form.costText)
+        .keyboardType(.decimalPad)
+        .accessibilityLabel("Cost amount")
+        .accessibilityIdentifier("service.cost")
+      Picker("Currency", selection: $form.currency) {
+        ForEach(Locale.commonISOCurrencyCodes, id: \.self) { Text($0).tag($0) }
+      }
+      .pickerStyle(.navigationLink)
+    } header: {
+      header("Cost")
+    }
+  }
+
+  private func notesSection(_ form: ServiceForm) -> some View {
+    @Bindable var form = form
+    return Section {
+      TextField("What was done", text: $form.notes, axis: .vertical)
+        .lineLimit(3...8)
+        .accessibilityIdentifier("service.notes")
+    } header: {
+      header("Notes")
+    }
   }
 
   private func header(_ title: LocalizedStringKey) -> some View {
@@ -171,7 +214,8 @@ struct ServiceSheet: View {
     guard let form else { return }
     guard form.problems.isEmpty else {
       showsProblems = true
-      AccessibilityNotification.Announcement("\(form.problems.count) problems to fix before saving").post()
+      let count = String(localized: "\(form.problems.count) problems to fix before saving")
+      AccessibilityNotification.Announcement(count).post()
       return
     }
     isSaving = true
@@ -191,7 +235,7 @@ struct ServiceSheet: View {
         areas: areas)
     } catch {
       failure = "The service was not saved. Your entry is still here; try again."
-      AccessibilityNotification.Announcement("The service was not saved").post()
+      AccessibilityNotification.Announcement(String(localized: "The service was not saved")).post()
       UINotificationFeedbackGenerator().notificationOccurred(.error)
     }
   }
@@ -239,7 +283,7 @@ private struct ServiceSaved: View {
     .task {
       // Only reached after a successful write.
       Feedback.shared.stamp()
-      AccessibilityNotification.Announcement("Service saved. Next: \(saved.after.spoken)").post()
+      AccessibilityNotification.Announcement(String(localized: "Service saved. Next: \(saved.after.spoken)")).post()
       withAnimation(MotionToken.settle.animation(reduceMotion: reducesMotion)) { pressed = true }
       relight += 1
       showsNewValue = true

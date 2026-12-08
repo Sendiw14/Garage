@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
   name: "GarageGraphics",
+  defaultLocalization: "en",
   platforms: [.iOS(.v26), .macOS(.v26)],
   products: [.library(name: "GarageGraphics", targets: ["GarageGraphics"])],
   dependencies: [

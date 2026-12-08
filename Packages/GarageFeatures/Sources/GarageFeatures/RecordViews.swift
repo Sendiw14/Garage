@@ -43,6 +43,12 @@ struct RecordRow: View {
   var record: ServiceRecord
   @Environment(\.dynamicTypeSize) private var typeSize
 
+  private var dayAndCost: String {
+    let day = Format.day(record.day)
+    guard let cost = record.cost else { return day }
+    return String(localized: "\(day) · \(Format.money(cost))")
+  }
+
   var body: some View {
     let layout =
       typeSize.isAccessibilitySize
@@ -51,7 +57,7 @@ struct RecordRow: View {
     layout {
       VStack(alignment: .leading, spacing: 2) {
         Text(record.title).font(.body.weight(.medium)).foregroundStyle(.ink)
-        Text(record.cost.map { "\(Format.day(record.day)) · \(Format.money($0))" } ?? Format.day(record.day))
+        Text(dayAndCost)
           .font(.footnote.monospacedDigit())
           .foregroundStyle(.inkSecondary)
         if !record.notes.isEmpty {

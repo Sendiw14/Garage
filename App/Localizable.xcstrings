@@ -1,0 +1,548 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@" : {
+      "comment" : "A distance: number, then unit symbol such as km or mi.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ due soon" : {
+      "comment" : "Label on the car drawing and VoiceOver. The argument is a component such as Tires."
+    },
+    "%@ is %@ overdue." : {
+      "comment" : "VoiceOver. Arguments: task name, spelled-out distance such as 200 kilometers.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is %2$@ overdue."
+          }
+        }
+      }
+    },
+    "%@ is %lld days overdue." : {
+      "comment" : "VoiceOver. Arguments: task name, number of days.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is %#@n@ overdue."
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ is due today." : {
+      "comment" : "VoiceOver. The argument is a task name."
+    },
+    "%@ overdue" : {
+      "comment" : "Label on the car drawing and VoiceOver. The argument is a component such as Tires."
+    },
+    "%@ to %@." : {
+      "comment" : "VoiceOver. Arguments: spelled-out distance still to go, task name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@."
+          }
+        }
+      }
+    },
+    "%@ unknown" : {
+      "comment" : "VoiceOver. The argument is a component with no usable maintenance task."
+    },
+    "%@ up to date" : {
+      "comment" : "VoiceOver. The argument is a component such as Brakes."
+    },
+    "%@ · %@" : {
+      "comment" : "Record subtitle: date, then cost.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%lld days to %@." : {
+      "comment" : "VoiceOver. Arguments: days still to go, task name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@n@ to %2$@."
+          },
+          "substitutions" : {
+            "n" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld due soon" : {
+      "comment" : "Chip: number of maintenance tasks due soon."
+    },
+    "%lld overdue" : {
+      "comment" : "Chip: number of overdue maintenance tasks."
+    },
+    "%lld problems to fix before saving" : {
+      "comment" : "VoiceOver announcement after a blocked save.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld problem to fix before saving"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld problems to fix before saving"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Add service" : {
+      "comment" : "Button and screen title: record a completed service."
+    },
+    "Amount" : {
+      "comment" : "Placeholder of the cost field."
+    },
+    "Battery" : {
+      "comment" : "Vehicle component."
+    },
+    "Body type %@. Next item: %@" : {
+      "comment" : "VoiceOver label of the car drawing: body type, then the next due sentence.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Body type %1$@. Next item: %2$@"
+          }
+        }
+      }
+    },
+    "Body type · %@" : {
+      "comment" : "Caption under the generic car drawing: it shows a body type, not the owner's car."
+    },
+    "Brakes" : {
+      "comment" : "Vehicle component."
+    },
+    "Cancel" : {
+      "comment" : "Button: leave without saving."
+    },
+    "Choose a task or write a note." : {
+      "comment" : "Validation message on the add service form."
+    },
+    "Completed tasks" : {
+      "comment" : "Section header: maintenance tasks done in this service."
+    },
+    "Components" : {
+      "comment" : "VoiceOver custom content heading for the state of tires, brakes and so on."
+    },
+    "Correct the previous reading" : {
+      "comment" : "Choice when a new odometer value is lower than the last one."
+    },
+    "Cost" : {
+      "comment" : "Section header."
+    },
+    "Cost amount" : {
+      "comment" : "VoiceOver label of the cost field."
+    },
+    "Currency" : {
+      "comment" : "Picker label."
+    },
+    "Date" : {
+      "comment" : "Date the service was done."
+    },
+    "Decrease by 10" : {
+      "comment" : "VoiceOver action on the odometer wheel."
+    },
+    "Decrease by 100" : {
+      "comment" : "VoiceOver action on the odometer wheel."
+    },
+    "Discard reading" : {
+      "comment" : "Destructive button in a confirmation."
+    },
+    "Discard service" : {
+      "comment" : "Destructive button in a confirmation."
+    },
+    "Discard this reading?" : {
+      "comment" : "Confirmation title."
+    },
+    "Discard this service?" : {
+      "comment" : "Confirmation title."
+    },
+    "Done" : {
+      "comment" : "Button: close after saving."
+    },
+    "Enter a number up to 999,999.9." : {
+      "comment" : "Validation message for the odometer field. Format the number for the locale."
+    },
+    "Equals %@. It is saved in %@." : {
+      "comment" : "The reading converted to the other unit, then the unit symbol it is stored in.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Equals %1$@. It is saved in %2$@."
+          }
+        }
+      }
+    },
+    "Fix before saving" : {
+      "comment" : "Header above validation messages."
+    },
+    "Fluids" : {
+      "comment" : "Vehicle component."
+    },
+    "In %@, taken %@" : {
+      "comment" : "Arguments: unit name in plural (kilometers or miles), date and time of the reading.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "In %1$@, taken %2$@"
+          }
+        }
+      }
+    },
+    "Increase by 10" : {
+      "comment" : "VoiceOver action on the odometer wheel."
+    },
+    "Increase by 100" : {
+      "comment" : "VoiceOver action on the odometer wheel."
+    },
+    "It is also lower than an earlier reading of %@, which cannot be corrected here yet." : {
+      "comment" : "The argument is a distance."
+    },
+    "Keep editing" : {
+      "comment" : "Button that closes a discard confirmation."
+    },
+    "Last reading %@ on %@" : {
+      "comment" : "Arguments: distance, date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Last reading %1$@ on %2$@"
+          }
+        }
+      }
+    },
+    "Last service" : {
+      "comment" : "Card title."
+    },
+    "Next" : {
+      "comment" : "Header above the next due item, shown after saving a service."
+    },
+    "Next vehicle" : {
+      "comment" : "VoiceOver action."
+    },
+    "No earlier reading" : {
+      "comment" : "Shown when there is no previous odometer value."
+    },
+    "No maintenance tasks yet." : {
+      "comment" : "Empty state."
+    },
+    "No odometer reading yet" : {
+      "comment" : "Hero caption when nothing is recorded."
+    },
+    "No services recorded yet." : {
+      "comment" : "Empty state under Recent."
+    },
+    "No vehicles yet" : {
+      "comment" : "Empty state title."
+    },
+    "Not recorded" : {
+      "comment" : "Value that is unknown. Never translate as zero."
+    },
+    "Notes" : {
+      "comment" : "Section header."
+    },
+    "Nothing due soon" : {
+      "comment" : "Status chip."
+    },
+    "Nothing was changed or removed." : {
+      "comment" : "Reassurance when the garage cannot be opened."
+    },
+    "Odometer" : {
+      "comment" : "The distance counter of the car."
+    },
+    "Odometer %@." : {
+      "comment" : "VoiceOver. The argument is a spelled-out distance."
+    },
+    "Odometer (%@)" : {
+      "comment" : "Field label with unit symbol."
+    },
+    "Odometer reading in %@" : {
+      "comment" : "VoiceOver label. The argument is the unit name in plural."
+    },
+    "Odometer saved" : {
+      "comment" : "VoiceOver announcement."
+    },
+    "Opening your garage" : {
+      "comment" : "Placeholder while data loads. Garage means the app's collection of vehicles."
+    },
+    "Other" : {
+      "comment" : "Vehicle component that is none of the named ones."
+    },
+    "Previous vehicle" : {
+      "comment" : "VoiceOver action."
+    },
+    "Quick add" : {
+      "comment" : "VoiceOver label of the floating add button."
+    },
+    "Reading" : {
+      "comment" : "Placeholder of the odometer field."
+    },
+    "Reason (required)" : {
+      "comment" : "Placeholder: why the odometer value is lower than before."
+    },
+    "Recent" : {
+      "comment" : "Header of the latest service records."
+    },
+    "Records a service" : {
+      "comment" : "VoiceOver hint on the hero number."
+    },
+    "Retry" : {
+      "comment" : "Button after a failed save."
+    },
+    "SERVICED" : {
+      "comment" : "Word printed on the service stamp, in capitals."
+    },
+    "Sample data" : {
+      "comment" : "Chip marking a demonstration vehicle."
+    },
+    "Save" : {
+      "comment" : "Button."
+    },
+    "Service" : {
+      "comment" : "Title of a service record that names no task."
+    },
+    "Service saved" : {
+      "comment" : "Screen title."
+    },
+    "Service saved. Next: %@" : {
+      "comment" : "VoiceOver announcement. The argument is the next due sentence."
+    },
+    "Stamped %@" : {
+      "comment" : "VoiceOver label of the stamp: date."
+    },
+    "Stamped %@ at %@" : {
+      "comment" : "VoiceOver label of the stamp: date, then odometer distance.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Stamped %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "That is more than 1,500 km a day since the last reading. Check it before saving." : {
+      "comment" : "Warning that never blocks saving."
+    },
+    "The cost must be a number." : {
+      "comment" : "Validation message."
+    },
+    "The odometer is higher than %@ recorded later." : {
+      "comment" : "The argument is a distance."
+    },
+    "The odometer is lower than %@ recorded earlier. Use Update odometer to correct it." : {
+      "comment" : "The argument is a distance. Update odometer is the screen name."
+    },
+    "The odometer must be a number." : {
+      "comment" : "Validation message."
+    },
+    "The odometer was replaced" : {
+      "comment" : "Choice when a new odometer value is lower than the last one."
+    },
+    "The reading was not saved" : {
+      "comment" : "VoiceOver announcement."
+    },
+    "The reading was not saved. Your entry is still here; try again." : {
+      "comment" : "Error message."
+    },
+    "The service was not saved" : {
+      "comment" : "VoiceOver announcement."
+    },
+    "The service was not saved. Your entry is still here; try again." : {
+      "comment" : "Error message."
+    },
+    "This is lower than %@, recorded on %@. Choose what happened." : {
+      "comment" : "Arguments: distance, date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This is lower than %1$@, recorded on %2$@. Choose what happened."
+          }
+        }
+      }
+    },
+    "Tires" : {
+      "comment" : "Vehicle component."
+    },
+    "Try again" : {
+      "comment" : "Button."
+    },
+    "Type the reading" : {
+      "comment" : "Button: switch from the wheel to a number field."
+    },
+    "Update odometer" : {
+      "comment" : "Button and screen title."
+    },
+    "Use the wheel" : {
+      "comment" : "Button: switch back to the digit wheel."
+    },
+    "Vehicle" : {
+      "comment" : "Picker label."
+    },
+    "Vehicle: %@" : {
+      "comment" : "VoiceOver label of the vehicle picker. The argument is the vehicle's name."
+    },
+    "Vehicles" : {
+      "comment" : "Button that lists the owner's vehicles."
+    },
+    "What was done" : {
+      "comment" : "Placeholder of the notes field."
+    },
+    "Your garage could not be opened" : {
+      "comment" : "Error title."
+    },
+    "Your vehicles will appear here once they are added." : {
+      "comment" : "Empty state description."
+    },
+    "hatchback" : {
+      "comment" : "Car body type, used inside a sentence."
+    },
+    "hero.unit.day" : {
+      "comment" : "Unit under the large number when it is 1.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day"
+          }
+        }
+      }
+    },
+    "hero.unit.dayOverdue" : {
+      "comment" : "Unit under the large number when it is 1 and overdue.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day overdue"
+          }
+        }
+      }
+    },
+    "hero.unit.days" : {
+      "comment" : "Unit under the large number of days when it is not 1.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "days"
+          }
+        }
+      }
+    },
+    "hero.unit.daysOverdue" : {
+      "comment" : "Unit under the large number of days overdue when it is not 1.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "days overdue"
+          }
+        }
+      }
+    },
+    "hero.unit.distanceOverdue %@" : {
+      "comment" : "Unit under the large number. The argument is km or mi.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ overdue"
+          }
+        }
+      }
+    },
+    "kilometers" : {
+      "comment" : "Unit name, plural."
+    },
+    "miles" : {
+      "comment" : "Unit name, plural."
+    },
+    "on the odometer" : {
+      "comment" : "Hero caption when no maintenance task exists."
+    },
+    "sedan" : {
+      "comment" : "Car body type, used inside a sentence."
+    },
+    "The odometer history could not be read. Nothing was changed." : {
+      "comment" : "Error message."
+    },
+    "The service history could not be read. Nothing was changed." : {
+      "comment" : "Error message."
+    }
+  },
+  "version" : "1.0"
+}

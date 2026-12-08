@@ -8,12 +8,24 @@ public enum Format {
   }
 
   public static func distance(meters: Int, in unit: DistanceUnit) -> String {
-    "\(number(DistanceValue.display(meters: meters, in: unit))) \(unit.symbol)"
+    distance(number(DistanceValue.display(meters: meters, in: unit)), unit)
   }
 
   /// A reading as the owner entered it.
   public static func distance(_ value: DistanceValue) -> String {
-    "\(number(value.value, fractionDigits: 1)) \(value.unit.symbol)"
+    distance(number(value.value, fractionDigits: 1), value.unit)
+  }
+
+  private static func distance(_ number: String, _ unit: DistanceUnit) -> String {
+    String(localized: "\(number) \(unit.symbol)", comment: "A distance: number, then unit symbol such as km or mi.")
+  }
+
+  /// A distance for VoiceOver, with the unit spelled out and agreeing with the number ("1 kilometer").
+  public static func spokenDistance(_ value: Decimal, _ unit: DistanceUnit, locale: Locale = .current) -> String {
+    Measurement(value: value.doubleValue, unit: unit == .kilometers ? UnitLength.kilometers : .miles)
+      .formatted(
+        .measurement(width: .wide, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1)))
+          .locale(locale))
   }
 
   public static func spoken(_ unit: DistanceUnit) -> String {

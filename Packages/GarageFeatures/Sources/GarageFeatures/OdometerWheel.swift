@@ -22,7 +22,7 @@ struct OdometerWheel: View {
     .onKeyPress(.downArrow) { nudge(-1) }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel("Odometer")
-    .accessibilityValue("\(Format.number(Decimal(tenths) / 10, fractionDigits: 1)) \(Format.spoken(unit))")
+    .accessibilityValue(Text(Format.spokenDistance(Decimal(tenths) / 10, unit)))
     .accessibilityAdjustableAction { direction in
       switch direction {
       case .increment: nudge(1)

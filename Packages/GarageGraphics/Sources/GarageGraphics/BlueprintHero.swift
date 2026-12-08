@@ -68,7 +68,7 @@ public struct BlueprintHero: View {
     switch entrance {
     case .draw(let duration, let delay) where !reducesMotion:
       progress = 0.001
-      let curve = Animation.timingCurve(0.3, 0, 0.2, 1, duration: duration).delay(delay)
+      let curve = Animation.timingCurve(0.3, 0, 0.2, 1, duration: duration * MotionPace.scale).delay(delay)
       withAnimation(curve) { progress = 1 }
     case .draw, .fade:
       withAnimation(MotionToken.fade.animation) { progress = 1 }
@@ -82,7 +82,7 @@ public struct BlueprintHero: View {
       Feedback.shared.markerRelight()
       withAnimation(MotionToken.relight.animation(reduceMotion: reducesMotion)) { glow = 1 }
       try await Task.sleep(for: .seconds(1.2))
-      withAnimation(.easeIn(duration: MotionToken.relightReturn)) { glow = 0 }
+      withAnimation(.easeIn(duration: MotionToken.relightReturn * MotionPace.scale)) { glow = 0 }
     } catch {
       glow = 0
     }
@@ -125,40 +125,64 @@ private struct BlueprintCanvas: View, Animatable {
       for area in MaintenanceArea.allCases {
         guard let place = profile.marker(area) else { continue }
         draw(
-          area, markers[area] ?? .unknown, at: place.point.applying(transform),
-          labelAt: place.label.applying(transform), in: &context)
+          area, at: place.point.applying(transform), labelAt: place.label.applying(transform), width: size.width,
+          in: &context)
       }
     }
   }
 
   private func draw(
-    _ area: MaintenanceArea, _ state: MarkerState, at point: CGPoint, labelAt: CGPoint,
-    in context: inout GraphicsContext
+    _ area: MaintenanceArea, at point: CGPoint, labelAt wanted: CGPoint, width: CGFloat, in context: inout GraphicsContext
   ) {
+    let state = markers[area] ?? .unknown
     let lit = relit.contains(area) ? glow : 0
-    func circle(_ radius: CGFloat) -> Path {
-      Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2))
-    }
     if lit > 0 {
-      context.fill(circle(5 + 9 * lit), with: .color(.accentFill.opacity(0.35 * lit)))
+      context.fill(circle(5 + 9 * lit, at: point), with: .color(.accentFill.opacity(0.35 * lit)))
     }
-    let color: Color =
-      switch state {
-      case .unknown: .hairline
-      case .good: .ink
-      case .dueSoon: .statusWarning
-      case .overdue: .statusCritical
-      }
-    // Shape carries the state as well as color: hollow, dot, ring, triangle.
+    drawSymbol(state, at: point, in: &context)
+    if lit > 0 {
+      context.fill(circle(4, at: point), with: .color(.accentFill.opacity(lit)))
+    }
+    let label = context.resolve(
+      Text(title(area, state)).font(.caption2.weight(.medium))
+        .foregroundStyle(state == .unknown ? .inkSecondary : color(state)))
+    // Longer translations stay inside the drawing instead of running off its edge.
+    let half = label.measure(in: CGSize(width: width * 4, height: .infinity)).width / 2
+    let labelAt = CGPoint(x: max(half, min(wanted.x, width - half)), y: wanted.y)
+    if abs(labelAt.y - point.y) > 16 {
+      var leader = Path()
+      leader.move(to: CGPoint(x: point.x, y: point.y + (labelAt.y > point.y ? 7 : -7)))
+      leader.addLine(to: CGPoint(x: labelAt.x, y: labelAt.y + (labelAt.y > point.y ? -7 : 8)))
+      context.stroke(leader, with: .color(.hairline.opacity(0.6)), lineWidth: 0.8)
+    }
+    context.draw(label, at: labelAt)
+  }
+
+  private func circle(_ radius: CGFloat, at point: CGPoint) -> Path {
+    Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2))
+  }
+
+  private func color(_ state: MarkerState) -> Color {
+    switch state {
+    case .unknown: .hairline
+    case .good: .ink
+    case .dueSoon: .statusWarning
+    case .overdue: .statusCritical
+    }
+  }
+
+  /// Shape carries the state as well as color: hollow, dot, ring, triangle.
+  private func drawSymbol(_ state: MarkerState, at point: CGPoint, in context: inout GraphicsContext) {
+    let color = color(state)
     switch state {
     case .unknown:
-      context.fill(circle(4), with: .color(.garageBackground))
-      context.stroke(circle(4), with: .color(color), lineWidth: 1.5)
+      context.fill(circle(4, at: point), with: .color(.garageBackground))
+      context.stroke(circle(4, at: point), with: .color(color), lineWidth: 1.5)
     case .good:
-      context.fill(circle(4), with: .color(color))
+      context.fill(circle(4, at: point), with: .color(color))
     case .dueSoon:
-      context.fill(circle(5), with: .color(.garageBackground))
-      context.stroke(circle(5), with: .color(color), lineWidth: 2.5)
+      context.fill(circle(5, at: point), with: .color(.garageBackground))
+      context.stroke(circle(5, at: point), with: .color(color), lineWidth: 2.5)
     case .overdue:
       var triangle = Path()
       triangle.move(to: CGPoint(x: point.x, y: point.y - 7))
@@ -167,24 +191,14 @@ private struct BlueprintCanvas: View, Animatable {
       triangle.closeSubpath()
       context.fill(triangle, with: .color(color))
     }
-    if lit > 0 {
-      context.fill(circle(4), with: .color(.accentFill.opacity(lit)))
-    }
-    if abs(labelAt.y - point.y) > 16 {
-      var leader = Path()
-      leader.move(to: CGPoint(x: point.x, y: point.y + (labelAt.y > point.y ? 7 : -7)))
-      leader.addLine(to: CGPoint(x: labelAt.x, y: labelAt.y + (labelAt.y > point.y ? -7 : 8)))
-      context.stroke(leader, with: .color(.hairline.opacity(0.6)), lineWidth: 0.8)
-    }
+  }
+
+  private func title(_ area: MaintenanceArea, _ state: MarkerState) -> String {
     let title = String(localized: area.title)
-    let text: String =
-      switch state {
-      case .overdue: String(localized: "\(title) overdue")
-      case .dueSoon: String(localized: "\(title) due soon")
-      case .unknown, .good: title
-      }
-    context.draw(
-      Text(text).font(.caption2.weight(.medium)).foregroundStyle(state == .unknown ? .inkSecondary : color),
-      at: labelAt)
+    return switch state {
+    case .overdue: String(localized: "\(title) overdue")
+    case .dueSoon: String(localized: "\(title) due soon")
+    case .unknown, .good: title
+    }
   }
 }
