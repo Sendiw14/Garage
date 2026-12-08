@@ -35,6 +35,31 @@ Each entry records a choice the plan left open, or a place where the build diffe
 | D-20 | Dark-mode orange, green, amber and red are lightened from the plan's values to `#F4592E`, `#469C7A`, `#C67D22`, `#D27177`. | Plan 4.2 left the Raised surface pairs as an open test. Measured on `#23272C`, the plan values give 4.33, 4.04, 4.04 and 4.08 to 1, under the 4.5 minimum. The new values give 4.50 or more on Raised and more than 5 on Midnight. |
 | D-21 | Color tokens are defined in Swift, not in an asset catalog. | Plan 11.6 asks for tokens defined once in code with a test that records every value. |
 
+## Hero Slice behaviour (M01)
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D-22 | The vehicle picker button reads "Vehicles"; the vehicle name is the hero title. | A named button next to the same name in large type was a duplicate. |
+| D-23 | GA01 has no search button and no tab bar yet. | SH01 and the other tabs do not exist; the plan forbids dead controls (14.4). |
+| D-24 | With no tasks, GA01 states it and offers no "Add first task" button. | CA05 is M04. The button must be added with it (plan 3.4). |
+| D-25 | Tapping the numeral opens Add service with the hero task selected. | The Care detail screen it should open is M04. |
+| D-26 | CA08 has date, odometer, tasks, cost and notes. Parts and attachments are M04. | They need the file store. |
+| D-27 | Full Keyboard Access cannot switch CA11 to the numeric field by default; VoiceOver and Switch Control do. | No public API reports whether Full Keyboard Access is on. The wheel takes arrow keys, and the numeric field is one control away. |
+| D-28 | Components marker labels inside the drawing stop scaling at the extra-large text size. | They would overlap; the same facts are in the chips, the spoken description and the numeral at every size. |
+| D-29 | Navigation bar buttons and the vehicle picker use ink, not the accent. | Orange text on bar glass measured 3.8 to 3.9 to 1 in simulator screenshots, under the 4.5 minimum. Ink measures 16.6 to 1. |
+| D-30 | The accessibility audit exempts three findings: bar buttons not scaling (system behaviour, Large Content Viewer), contrast reported on ink Cancel and Save (measured 16.6 to 1), and text resting in the floating quick-add strip (audited again after scrolling). | Each exemption is code in `GarageUITests`; anything else fails the test. |
+| D-31 | String catalogs are not set up yet. | Plan 15.2 asks for them from day one. They are not done in M00 or M01 and must be the first localization task of M02; user-visible strings already go through `LocalizedStringKey` or `String(localized:)`, but no catalog, translator comments or pseudolocalization run exists, and `HeroReadout` picks "day" or "days" by hand and joins phrases, which the catalog work must replace with plural rules. |
+
+## Security target (plan 12.4)
+
+OWASP MASVS 2: the standard testing profile for all control groups, with the defense-in-depth profile for MASVS-STORAGE and MASVS-CRYPTO. This is a target for the M10 review; no control has been verified against it yet.
+
+## API availability (plan 21.4)
+
+The app compiles with an iOS 26.0 deployment target against the iOS 27 SDK, and the compiler rejects any unguarded newer API, so these exist on iOS 26: expanded font width, `.glassProminent` button style, `spring(duration:bounce:)`, numeric-text content transition, accessibility custom content and actions. `VNGenerateForegroundInstanceMaskRequest` and `SystemLanguageModel` were run on the Mac only. Nothing was run on an iOS 26 runtime.
+
+The iOS 27 Liquid Glass transparency control reported by the press is still unverified.
+
 ## Platform limits checked (plan 21.4)
 
 | Item | Finding | Source |
