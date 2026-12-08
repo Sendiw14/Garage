@@ -14,7 +14,7 @@ Evidence classes (plan 16.1): F fixture, S simulator, D device, R review, B beta
 | ID | Requirement | Milestone | Files | Tests | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Blueprint Line vehicle system | M01, M03 | | | unverified | Not started |
-| C2 | Studio-Lift for owner photos | M00 spike, M03 | | | unverified | Not started |
+| C2 | Studio-Lift for owner photos | M00 spike, M03 | `Scripts/spike_studio_lift.swift` | Script run on 2 images | unverified | 40-photo set missing; pipeline smoke run only (SPIKES_M00) |
 | C3 | Odometer Wheel with accessible equivalent | M01 | | | unverified | Not started |
 | C4 | Motion language with haptic and sound motifs | M01 | | | unverified | Not started |
 | C5 | Hero numeral in an expanded system width | M01 | | | unverified | Not started |
@@ -24,16 +24,16 @@ Evidence classes (plan 16.1): F fixture, S simulator, D device, R review, B beta
 | C9 | Labeled demo garage | M03 | | | unverified | Not started |
 | C10 | Service Passport, tamper-evident history | M09 | | | unverified | Not started |
 | C11 | Optional on-device intelligence | M09 | | | unverified | Not started |
-| T1 | Immutable events with derived state | M02 | | | unverified | Not started |
-| T2 | Persistence and sync spike on the conflict question | M00, M10 | | | unverified | Not started |
-| T3 | Routes as chunked files with a database index | M00 check, M07 | | | unverified | Not started |
-| T4 | Notification window and Live Activity limits | M04, M07 | | | unverified | Not started |
-| T5 | Vault recovery key, key excluded from sync | M00 decision, M06 | | | unverified | Not started |
+| T1 | Immutable events with derived state | M02 | `GarageDomain`, `GarageData` | Domain 35, Data 8 | partially verified | F: ledger, supersede, tombstone, rebuild = incremental, tamper tests pass; UI use is M02 |
+| T2 | Persistence and sync spike on the conflict question | M00, M10 | `GarageData` | `PersistenceSpike` | partially verified | Store half passed (F, S); two-device sync half blocked, local-only fallback (D-02) |
+| T3 | Routes as chunked files with a database index | M00 check, M07 |  |  | unverified | Design adopted; check is M07 |
+| T4 | Notification window and Live Activity limits | M04, M07 | `ReminderPlanner.swift` | `Reminders` suite, `NotificationLimitSpike` | partially verified | F + S: 64 kept, most recently added; Live Activity limits from documentation; scheduling UI is M04 |
+| T5 | Vault recovery key, key excluded from sync | M00 decision, M06 |  |  | unverified | Design from plan 10.6 adopted; implementation M06 |
 | P1 | Hero Slice before broad design | M01 | | | unverified | Not started |
 | P2 | Tiered design plan | M01 | | | unverified | Not started |
 | P3 | Re-baseline the estimate after the slice | End of M01 | | | unverified | Not started |
 | P4 | Known and unknown table instead of self-scores | Final audit | | | unverified | Not started |
-| P5 | Competitor teardown; portfolio assets | M00, M11 | | | unverified | Not started |
+| P5 | Competitor teardown; portfolio assets | M00, M11 |  |  | blocked | Interviews and teardowns need people and app accounts |
 
 ## Baseline and cross-cutting requirements (plan 19.2)
 
@@ -62,4 +62,4 @@ Evidence classes (plan 16.1): F fixture, S simulator, D device, R review, B beta
 | R21 | Honest labeling of generic assets and samples | M01, M03 | | | unverified | Not started |
 | R22 | Brand and identity consistent | M01 onward | | | unverified | Not started |
 | R23 | Release gates with evidence pack | M11 | | | unverified | Not started |
-| R24 | Provenance and licensing for every asset | Assets track | | | unverified | Not started |
+| R24 | Provenance and licensing for every asset | Assets track | `Assets/manifest.json` |  | partially verified | Manifest covers the model and sounds; CI check added with `Scripts/ci.sh` |

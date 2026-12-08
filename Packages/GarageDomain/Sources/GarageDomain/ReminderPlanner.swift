@@ -43,8 +43,10 @@ public enum ReminderPlanner {
   }
 
   /// Requests to add and stale ones to remove so the system matches the plan.
+  /// Additions are ordered farthest-due first: past 64 pending requests the system keeps the most
+  /// recently added (M00 spike), so the soonest reminders must go in last.
   public static func reconcile(_ plan: ReminderPlan, pending: Set<String>) -> (add: [ReminderCandidate], remove: Set<String>) {
     let wanted = Set(plan.armed.map(\.id))
-    return (plan.armed.filter { !pending.contains($0.id) }, pending.subtracting(wanted))
+    return (plan.armed.reversed().filter { !pending.contains($0.id) }, pending.subtracting(wanted))
   }
 }

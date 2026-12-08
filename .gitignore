@@ -6,3 +6,7 @@ DerivedData/
 xcuserdata/
 .swiftpm/
 *.xcresult
+# Regenerable from Scripts/blender_archetype.py; these embed local paths.
+Assets/models/*.blend
+Assets/models/*.blend1
+Assets/models/*.png

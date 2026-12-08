@@ -1,0 +1,60 @@
+name: Garage
+options:
+  bundleIdPrefix: com.sendiw
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  GarageDomain:
+    path: Packages/GarageDomain
+  GarageData:
+    path: Packages/GarageData
+targets:
+  Garage:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: GarageDomain
+      - package: GarageData
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Garage
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sendiw.garage
+  GarageTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/AppTests]
+    dependencies:
+      - target: Garage
+      - package: GarageDomain
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Garage:
+    build:
+      targets:
+        Garage: all
+    test:
+      targets:
+        - GarageTests
+        - package: GarageDomain/GarageDomainTests
+        - package: GarageData/GarageDataTests

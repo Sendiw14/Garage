@@ -31,4 +31,9 @@ private func candidates(_ vehicle: UUID, _ count: Int, from start: Int) -> [Remi
     #expect(changes.add == [plan.armed[1]])
     #expect(changes.remove == ["deleted-task"])
   }
+
+  @Test func soonestReminderIsAddedLast() {
+    let plan = ReminderPlanner.plan(candidates(UUID(), 5, from: 0))
+    #expect(ReminderPlanner.reconcile(plan, pending: []).add == plan.armed.reversed())
+  }
 }
