@@ -264,12 +264,12 @@ private struct ServiceSaved: View {
           }
           .frame(maxWidth: .infinity)
         }
-        BlueprintHero(
-          bodyType: saved.snapshot.info.bodyType,
+        PosterCar(
+          bodyType: saved.snapshot.info.bodyType, paint: saved.snapshot.info.paint,
           markers: Markers.states(for: saved.snapshot.evaluations(today: today)), relit: saved.areas,
-          relightTrigger: relight
+          relightTrigger: relight, showsLabels: false
         )
-        .frame(height: 150)
+        .frame(height: 170)
         .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: Spacing.xs) {
           Text("Next").font(.headline).foregroundStyle(.inkSecondary)

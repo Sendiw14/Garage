@@ -101,6 +101,39 @@ nonisolated struct VehicleProfile {
     return path
   }
 
+  /// The post between the side windows, drawn in paint on the poster car.
+  var pillar: Path {
+    var path = Path()
+    let pillar = (roofRear + roofFront) / 2
+    path.move(to: CGPoint(x: pillar, y: roof + 5))
+    path.addLine(to: CGPoint(x: pillar + 6, y: beltline - 3))
+    return path
+  }
+
+  /// Both wheels as filled discs, at a fraction of the tyre radius: 1 for the tyre, less for rim and hub.
+  func wheelDiscs(_ fraction: CGFloat) -> Path {
+    var path = Path()
+    let radius = wheelRadius * fraction
+    for axle in [rearAxle, frontAxle] {
+      path.addEllipse(in: CGRect(x: axle - radius, y: axleY - radius, width: radius * 2, height: radius * 2))
+    }
+    return path
+  }
+
+  /// Head lamp at the nose and tail lamp at the back, as small rounded slots.
+  var headLamp: Path {
+    Path(roundedRect: CGRect(x: frontEnd - 22, y: beltline + 11, width: 16, height: 6), cornerRadius: 3)
+  }
+
+  var tailLamp: Path {
+    Path(roundedRect: CGRect(x: rearEnd + 2, y: tailTop + 6, width: 8, height: 10), cornerRadius: 3)
+  }
+
+  /// The lower part of the flank, shaded on the poster car so the body reads as a solid.
+  var lowerFlank: CGRect {
+    CGRect(x: 0, y: beltline + 24, width: Self.size.width, height: Self.ground - beltline - 24)
+  }
+
   var groundLine: Path {
     var path = Path()
     path.move(to: CGPoint(x: 6, y: Self.ground + 1))

@@ -54,6 +54,17 @@ Each entry records a choice the plan left open, or a place where the build diffe
 | D-34 | `ServiceSheet` and `OdometerSheet` take optional initial state in their initializers. | Lets a test open a sheet in an error, saved or invalid state without driving it by hand. |
 | D-35 | The effort figures in plan 17.3 stand. Calendar time is planned at 40 hours a week: at least 39 to 69 weeks of work left from 2026-12-09, so no earlier than September 2027 to April 2028. | No throughput has been measured: an AI agent built M00 and M01, which says nothing about a person's pace. 39 to 69 is 47 to 82 person-weeks less all of M00 and M01, though both are unfinished. It excludes M12, leave, and waiting on people or App Review. Revise after M02 from actual weeks spent. |
 
+## Redesign, stage 1 (December 2026, not yet compiled)
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D-36 | The owner asked for a full redesign of every screen and chose to start it before Gate 1, on the branch `redesign/stage-1`, written without Xcode. | The owner's request on 2026-12-11. Nothing on the branch is verified until `Scripts/ci.sh` passes on a Mac. |
+| D-37 | The garage screen becomes a poster: a painted side-view car on a plinth and one large headline number, replacing the line-drawing blueprint there. The blueprint view stays for now. | Owner asked for a design far beyond the current one; a painted car reads at a glance and gives each vehicle its own look. |
+| D-38 | `VehicleInfo` gains an optional `paint` (eight fixed colours). It is left out of the encoding when empty, so existing events keep their bytes and hashes. | Lets the owner tell vehicles apart without photos. Covered by `VehiclePaintTests`. |
+| D-39 | The app gets a two-tab shell now, Garage and Care, and no tab for features that do not exist yet. | Every tab must work; fuel, expenses, drives and the vault need domain events that are not built. |
+| D-40 | A new vehicle is offered six common starter tasks, four chosen by default, with no baseline. They show as unknown until the owner says when each was last done. | A fresh install is usable at once without inventing a maker's schedule or claiming anything is due. |
+| D-41 | Deleting a service appends a tombstone that supersedes it. The record stays in the ledger and the hash chain is unchanged. | The ledger is append-only (D-series domain rules). |
+
 ## Security target (plan 12.4)
 
 OWASP MASVS 2: the standard testing profile for all control groups, with the defense-in-depth profile for MASVS-STORAGE and MASVS-CRYPTO. This is a target for the M10 review; no control has been verified against it yet.

@@ -59,7 +59,8 @@
         daily,
         .vehicleAdded(
           VehicleInfo(
-            name: "Daily", bodyType: .hatchback, distanceUnit: .kilometers, homeZoneID: zone.identifier, isSample: true)),
+            name: "Daily", bodyType: .hatchback, distanceUnit: .kilometers, homeZoneID: zone.identifier, isSample: true,
+            paint: .signal)),
         400)
       let oil = TaskDefinition(name: "Oil change", area: .fluids, distanceInterval: km(10_000), monthInterval: 12)
       let tires = TaskDefinition(name: "Tire rotation", area: .tires, distanceInterval: km(10_000))
@@ -83,7 +84,8 @@
         weekend,
         .vehicleAdded(
           VehicleInfo(
-            name: "Weekend", bodyType: .sedan, distanceUnit: .miles, homeZoneID: zone.identifier, isSample: true)),
+            name: "Weekend", bodyType: .sedan, distanceUnit: .miles, homeZoneID: zone.identifier, isSample: true,
+            paint: .cobalt)),
         398)
       let inspection = TaskDefinition(
         name: "Annual inspection", monthInterval: 12, baseline: TaskBaseline(day: day(380)))

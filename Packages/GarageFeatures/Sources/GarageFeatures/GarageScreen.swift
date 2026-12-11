@@ -4,10 +4,17 @@ import GarageGraphics
 import GarageMotion
 import SwiftUI
 
-/// Root of the Hero Slice: loading, error, empty and the main garage.
+enum GarageTab: Hashable {
+  case garage, care
+}
+
+/// Root of the app: loading, error, the empty garage, then the tab bar.
+/// Only tabs whose screens work are shown; more arrive with later milestones (D-23).
 public struct GarageRootView: View {
   var model: GarageModel
   @State private var showsSkeleton = false
+  @State private var tab = GarageTab.garage
+  @State private var addsVehicle = false
 
   public init(model: GarageModel) {
     self.model = model
@@ -35,40 +42,92 @@ public struct GarageRootView: View {
         }
       case .ready:
         if model.selected != nil {
-          GarageScreen(model: model)
+          TabView(selection: $tab) {
+            Tab("Garage", systemImage: "car.side", value: GarageTab.garage) {
+              GarageScreen(model: model) { tab = .care }
+            }
+            Tab("Care", systemImage: "wrench.and.screwdriver", value: GarageTab.care) {
+              CareScreen(model: model)
+            }
+          }
         } else {
-          ContentUnavailableView(
-            "No vehicles yet", systemImage: "car.side",
-            description: Text("Your vehicles will appear here once they are added."))
+          EmptyGarage { addsVehicle = true }
         }
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(.garageBackground)
+    .sheet(isPresented: $addsVehicle) { VehicleSheet(model: model) }
     .task { await model.load() }
+  }
+}
+
+/// The first thing a new owner sees. One clear action, no pretend data.
+struct EmptyGarage: View {
+  var add: () -> Void
+
+  var body: some View {
+    ScrollView {
+      VStack(spacing: Spacing.l) {
+        PosterCar(bodyType: .hatchback, paint: .signal, showsMarkers: false)
+          .frame(maxWidth: 340)
+          .padding(.top, Spacing.xxl)
+          .accessibilityHidden(true)
+        VStack(spacing: Spacing.s) {
+          Text("Your garage is empty")
+            .font(.largeTitle.weight(.bold).width(.expanded))
+            .foregroundStyle(.ink)
+            .accessibilityAddTraits(.isHeader)
+          Text("Add a vehicle to see what is due next, keep its service history and track the odometer.")
+            .font(.body)
+            .foregroundStyle(.inkSecondary)
+        }
+        .multilineTextAlignment(.center)
+        Button(action: add) {
+          Label("Add your first vehicle", systemImage: "plus")
+            .font(.headline)
+            .foregroundStyle(.onAccent)
+            .frame(maxWidth: .infinity, minHeight: Touch.minimum)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .tint(.accentFill)
+        .accessibilityIdentifier("garage.addFirstVehicle")
+      }
+      .padding(Spacing.inset)
+      .frame(maxWidth: 560)
+      .frame(maxWidth: .infinity)
+    }
   }
 }
 
 private enum GarageSheet: Identifiable {
   case odometer(UUID)
   case service(UUID, preselected: UUID?)
+  case addVehicle
+  case editVehicle(GarageSnapshot)
+  case addTask(GarageSnapshot)
 
   var id: String {
     switch self {
     case .odometer(let vehicle): "odometer-\(vehicle)"
     case .service(let vehicle, let task): "service-\(vehicle)-\(task?.uuidString ?? "")"
+    case .addVehicle: "addVehicle"
+    case .editVehicle(let vehicle): "editVehicle-\(vehicle.vehicleID)"
+    case .addTask(let vehicle): "addTask-\(vehicle.vehicleID)"
     }
   }
 }
 
-/// GA01, the main garage.
+/// GA01, the main garage, as a poster (design v2): the next job as one huge number,
+/// the owner's car in their own paint, then what comes after, the key facts and the logbook.
 struct GarageScreen: View {
   var model: GarageModel
+  var showCare: () -> Void
   @State private var sheet: GarageSheet?
   @State private var dragOffset: CGFloat = 0
   /// Which way the last switch went, so the outgoing vehicle leaves in the right direction.
   @State private var switchDirection: CGFloat = 1
-  @State private var hasSwitched = false
   @Environment(\.dynamicTypeSize) private var typeSize
   @Environment(\.reducesMotion) private var reducesMotion
 
@@ -76,15 +135,19 @@ struct GarageScreen: View {
     if let snapshot = model.selected {
       let today = snapshot.today(at: model.now())
       NavigationStack {
-        GeometryReader { proxy in
-          ScrollView {
-            content(snapshot, today: today, available: proxy.size)
-          }
+        ScrollView {
+          content(snapshot, today: today)
         }
         .background(.garageBackground)
-        // A hard edge keeps scrolled drawing labels from showing through the status bar and picker.
+        // A hard edge keeps scrolled picture labels from showing through the status bar and picker.
         .scrollEdgeEffectStyle(.hard, for: .top)
-        .toolbar { picker(snapshot) }
+        .toolbar {
+          ToolbarItem(placement: .topBarLeading) {
+            VehiclePicker(
+              model: model, selection: selection, identifier: "vehicle.picker",
+              add: { sheet = .addVehicle }, edit: { sheet = .editVehicle(snapshot) })
+          }
+        }
         .toolbarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, alignment: .trailing) { quickAdd(snapshot) }
       }
@@ -92,26 +155,26 @@ struct GarageScreen: View {
         switch sheet {
         case .odometer(let vehicle): OdometerSheet(model: model, vehicleID: vehicle)
         case .service(let vehicle, let task): ServiceSheet(model: model, vehicleID: vehicle, preselected: task)
+        case .addVehicle: VehicleSheet(model: model)
+        case .editVehicle(let vehicle): VehicleSheet(model: model, editing: vehicle)
+        case .addTask(let vehicle): TaskSheet(model: model, vehicle: vehicle)
         }
       }
       .sensoryFeedback(.selection, trigger: model.selected?.vehicleID)
     }
   }
 
-  private func content(_ snapshot: GarageSnapshot, today: CalendarDay, available: CGSize) -> some View {
+  private func content(_ snapshot: GarageSnapshot, today: CalendarDay) -> some View {
     let readout = HeroReadout(snapshot: snapshot, today: today)
     let evaluations = snapshot.evaluations(today: today)
-    // At accessibility sizes the text grows the hero, so only the drawing has a fixed height.
-    let heroHeight = typeSize.isAccessibilitySize ? nil : min(max(available.height * 0.44, 280), 420)
 
-    return VStack(alignment: .leading, spacing: Spacing.l) {
-      hero(snapshot, evaluations: evaluations, readout: readout)
-        .frame(height: heroHeight)
+    return VStack(alignment: .leading, spacing: Spacing.xl) {
+      header(snapshot)
 
       Button {
         sheet = .service(snapshot.vehicleID, preselected: readout.taskID)
       } label: {
-        HeroNumeral(readout: readout)
+        PosterNumeral(readout: readout)
       }
       .buttonStyle(.plain)
       .accessibilityElement(children: .ignore)
@@ -120,48 +183,74 @@ struct GarageScreen: View {
       .accessibilityAddTraits(.isButton)
       .accessibilityIdentifier("hero.numeral")
 
-      if readout.taskID != nil {
-        StatusChips(evaluations: evaluations)
-      } else {
-        Text("No maintenance tasks yet.").font(.subheadline).foregroundStyle(.inkSecondary)
+      VStack(alignment: .leading, spacing: Spacing.m) {
+        stage(snapshot, evaluations: evaluations, readout: readout)
+        if !evaluations.isEmpty {
+          StatusChips(evaluations: evaluations)
+        }
       }
 
-      facts(snapshot)
-      recent(snapshot)
+      upNext(snapshot, evaluations: evaluations, readout: readout)
+      facts(snapshot, evaluations: evaluations)
+      logbook(snapshot)
     }
     .padding(.horizontal, Spacing.inset)
-    .padding(.bottom, Spacing.xl)
+    .padding(.top, Spacing.s)
+    .padding(.bottom, Spacing.huge)
+    .frame(maxWidth: 680)
+    .frame(maxWidth: .infinity)
   }
 
-  // MARK: Hero and vehicle switch
+  // MARK: Header and poster
 
-  private func hero(_ snapshot: GarageSnapshot, evaluations: [TaskEvaluation], readout: HeroReadout) -> some View {
+  private func header(_ snapshot: GarageSnapshot) -> some View {
     VStack(alignment: .leading, spacing: Spacing.xs) {
+      HStack(spacing: Spacing.xs) {
+        Text(subtitle(snapshot.info))
+          .eyebrowStyle()
+          .foregroundStyle(.inkSecondary)
+        if snapshot.info.isSample {
+          StatusChip("Sample data", systemImage: "theatermasks", tone: .neutral)
+        }
+      }
       Text(snapshot.info.name)
-        .font(.largeTitle.width(.expanded).weight(.semibold))
+        .font(.largeTitle.width(.expanded).weight(.bold))
         .foregroundStyle(.ink)
         .lineLimit(2)
         .minimumScaleFactor(0.5)
         .accessibilityIdentifier("hero.name")
         .accessibilityAddTraits(.isHeader)
-      if snapshot.info.isSample {
-        StatusChip("Sample data", systemImage: "theatermasks", tone: .neutral)
-      }
-      Spacer(minLength: 0)
+    }
+  }
+
+  private func subtitle(_ info: VehicleInfo) -> String {
+    let paint = String(localized: (info.paint ?? .signal).title)
+    return String(localized: "\(info.bodyType.title.localizedCapitalized) · \(paint)")
+  }
+
+  private func stage(_ snapshot: GarageSnapshot, evaluations: [TaskEvaluation], readout: HeroReadout) -> some View {
+    let paint = snapshot.info.paint ?? .signal
+    return VStack(spacing: Spacing.s) {
       ZStack {
-        BlueprintHero(
-          bodyType: snapshot.info.bodyType, markers: Markers.states(for: evaluations),
-          entrance: hasSwitched
-            ? .draw(duration: MotionTimeline.switchDrawDuration, delay: MotionTimeline.vehicleSwitch.delay("incomingDraw"))
-            : .draw(duration: 0.9, delay: 0)
-        )
-        .id(snapshot.vehicleID)
-        .transition(switchTransition)
+        PosterCar(bodyType: snapshot.info.bodyType, paint: paint, markers: Markers.states(for: evaluations))
+          .id(snapshot.vehicleID)
+          .transition(switchTransition)
+          .padding(.horizontal, Spacing.s)
+          .padding(.top, Spacing.xl)
+          .padding(.bottom, Spacing.m)
       }
-      .frame(height: typeSize.isAccessibilitySize ? 200 : nil)
+      .frame(maxWidth: .infinity)
+      .frame(minHeight: typeSize.isAccessibilitySize ? 200 : 220)
+      .background {
+        RoundedRectangle(cornerRadius: Radius.immersive)
+          .fill(LinearGradient(colors: [paint.color.opacity(0.22), Color.surface], startPoint: .top, endPoint: .bottom))
+          .overlay {
+            RoundedRectangle(cornerRadius: Radius.immersive).strokeBorder(.hairline.opacity(0.3), lineWidth: 1)
+          }
+      }
       .offset(x: dragOffset)
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel(Text("Body type \(snapshot.info.bodyType.title). Next item: \(readout.spoken)"))
+      .accessibilityLabel(Text("\(snapshot.info.name), \(snapshot.info.bodyType.title). Next: \(readout.spoken)"))
       .accessibilityCustomContent("Components", Markers.spoken(for: evaluations))
       .accessibilityActions {
         if model.snapshots.count > 1 {
@@ -172,16 +261,13 @@ struct GarageScreen: View {
         Button("Add service") { sheet = .service(snapshot.vehicleID, preselected: nil) }
       }
       .accessibilityIdentifier("hero.drawing")
-      Spacer(minLength: 0)
-      Text("Body type · \(snapshot.info.bodyType.title.localizedCapitalized)")
-        .font(.footnote)
-        .foregroundStyle(.inkSecondary)
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityHidden(true)
+      .contentShape(.rect)
+      .simultaneousGesture(swipe)
+
+      if model.snapshots.count > 1 {
+        PageDots(count: model.snapshots.count, current: model.selectedIndex)
+      }
     }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .contentShape(.rect)
-    .simultaneousGesture(swipe)
   }
 
   private var switchTransition: AnyTransition {
@@ -222,32 +308,8 @@ struct GarageScreen: View {
   @discardableResult
   private func switchVehicle(_ step: Int) -> Bool {
     switchDirection = CGFloat(step)
-    hasSwitched = true
     return withAnimation(MotionToken.micro.animation(reduceMotion: reducesMotion)) {
       model.selectNeighbour(step)
-    }
-  }
-
-  // MARK: Chrome
-
-  @ToolbarContentBuilder
-  private func picker(_ snapshot: GarageSnapshot) -> some ToolbarContent {
-    ToolbarItem(placement: .topBarLeading) {
-      Menu {
-        Picker("Vehicle", selection: selection) {
-          ForEach(model.snapshots) { vehicle in
-            Text(vehicle.info.name).tag(vehicle.vehicleID)
-          }
-        }
-      } label: {
-        HStack(spacing: Spacing.xxs) {
-          Text("Vehicles")
-          Image(systemName: "chevron.up.chevron.down").imageScale(.small)
-        }
-      }
-      .tint(.ink)  // orange on bar glass measures 3.9 to 1
-      .accessibilityLabel(Text("Vehicle: \(snapshot.info.name)"))
-      .accessibilityIdentifier("vehicle.picker")
     }
   }
 
@@ -257,7 +319,6 @@ struct GarageScreen: View {
     } set: { id in
       let target = model.snapshots.firstIndex { $0.vehicleID == id } ?? 0
       switchDirection = target > model.selectedIndex ? 1 : -1
-      hasSwitched = true
       withAnimation(MotionToken.micro.animation(reduceMotion: reducesMotion)) { model.select(id) }
     }
   }
@@ -272,11 +333,15 @@ struct GarageScreen: View {
         sheet = .service(snapshot.vehicleID, preselected: nil)
       }
       .accessibilityIdentifier("quickAdd.service")
+      Button("Add task", systemImage: "checklist") {
+        sheet = .addTask(snapshot)
+      }
+      .accessibilityIdentifier("quickAdd.task")
     } label: {
       Image(systemName: "plus")
         .font(.title2.weight(.semibold))
         .foregroundStyle(.onAccent)
-        .frame(width: Touch.minimum, height: Touch.minimum)
+        .frame(width: Touch.minimum + 8, height: Touch.minimum + 8)
     }
     .buttonStyle(.glassProminent)
     .buttonBorderShape(.circle)
@@ -287,48 +352,201 @@ struct GarageScreen: View {
     .accessibilityIdentifier("quickAdd")
   }
 
-  // MARK: Facts and records
+  // MARK: Up next
 
-  private func facts(_ snapshot: GarageSnapshot) -> some View {
-    let layout =
-      typeSize.isAccessibilitySize
-      ? AnyLayout(VStackLayout(spacing: Spacing.s)) : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.s))
-    let reading = snapshot.latestReading
-    let last = snapshot.recentServices.first
-    return layout {
-      fact(
-        "Odometer", value: reading.map { Format.distance($0.value) },
-        detail: reading.map { Format.day(CalendarDay($0.takenAt, in: .current)) })
-      fact("Last service", value: last.map { Format.day($0.day) }, detail: last?.title)
+  @ViewBuilder
+  private func upNext(_ snapshot: GarageSnapshot, evaluations: [TaskEvaluation], readout: HeroReadout) -> some View {
+    let next = Array(evaluations.filter { $0.isEligibleForHero && $0.id != readout.taskID }.prefix(3))
+    let waiting = evaluations.count { $0.status == .unknown }
+    if evaluations.isEmpty {
+      Card {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+          Text("No maintenance tasks yet").font(.headline).foregroundStyle(.ink)
+          Text("Add the jobs this vehicle needs, such as an oil change, and the garage counts down to each one.")
+            .font(.subheadline)
+            .foregroundStyle(.inkSecondary)
+          Button("Add a task", systemImage: "plus") { sheet = .addTask(snapshot) }
+            .font(.body.weight(.semibold))
+            .tint(.accentText)
+            .frame(minHeight: Touch.minimum)
+        }
+      }
+    } else if !next.isEmpty || waiting > 0 {
+      VStack(alignment: .leading, spacing: Spacing.xs) {
+        SectionHeader("After that") {
+          Button("All care", action: showCare).font(.subheadline.weight(.semibold)).tint(.accentText)
+        }
+        VStack(spacing: 0) {
+          ForEach(next) { evaluation in
+            NavigationLink {
+              TaskDetailScreen(model: model, vehicleID: snapshot.vehicleID, taskID: evaluation.id)
+            } label: {
+              TaskRow(evaluation: evaluation)
+            }
+            .buttonStyle(.plain)
+            if evaluation.id != next.last?.id || waiting > 0 { Divider() }
+          }
+          if waiting > 0 {
+            Button(action: showCare) {
+              Label {
+                Text("\(waiting) tasks need a starting point").frame(maxWidth: .infinity, alignment: .leading)
+              } icon: {
+                Image(systemName: "questionmark.circle")
+              }
+              .font(.subheadline)
+              .foregroundStyle(.inkSecondary)
+              .frame(minHeight: Touch.minimum)
+            }
+            .buttonStyle(.plain)
+          }
+        }
+        .padding(.horizontal, Spacing.m)
+        .padding(.vertical, Spacing.xxs)
+        .background(.surface, in: .rect(cornerRadius: Radius.standard))
+      }
     }
   }
 
-  private func fact(_ title: LocalizedStringKey, value: String?, detail: String?) -> some View {
-    Card {
-      VStack(alignment: .leading, spacing: Spacing.xxs) {
-        Text(title).font(.footnote).foregroundStyle(.inkSecondary)
-        Text(value ?? String(localized: "Not recorded")).readoutStyle().foregroundStyle(.ink)
-        if let detail {
-          Text(detail).font(.caption).foregroundStyle(.inkSecondary)
-        }
+  // MARK: Facts and logbook
+
+  private func facts(_ snapshot: GarageSnapshot, evaluations: [TaskEvaluation]) -> some View {
+    let accessible = typeSize.isAccessibilitySize
+    let layout =
+      accessible
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.m))
+      : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.m))
+    let reading = snapshot.latestReading
+    let last = snapshot.recentServices.first
+    let tracked = evaluations.count { $0.status != .notApplicable }
+    return Card {
+      layout {
+        fact(
+          "Odometer", value: reading.map { Format.distance($0.value) },
+          detail: reading.map { Format.day(CalendarDay($0.takenAt, in: .current)) })
+        if !accessible { Divider() }
+        fact("Last service", value: last.map { Format.day($0.day) }, detail: last?.title)
+        if !accessible { Divider() }
+        fact("Tracking", value: Format.number(Decimal(tracked)), detail: String(localized: "tasks"))
       }
     }
+  }
+
+  private func fact(_ title: LocalizedStringResource, value: String?, detail: String?) -> some View {
+    VStack(alignment: .leading, spacing: Spacing.xxs) {
+      Text(title).eyebrowStyle().foregroundStyle(.inkSecondary)
+      Text(value ?? String(localized: "Not recorded"))
+        .font(.title3.weight(.semibold).monospacedDigit())
+        .foregroundStyle(.ink)
+        .minimumScaleFactor(0.7)
+        .lineLimit(1)
+      if let detail {
+        Text(detail).font(.caption).foregroundStyle(.inkSecondary).lineLimit(2)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
     .accessibilityElement(children: .combine)
   }
 
-  private func recent(_ snapshot: GarageSnapshot) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      Text("Recent").font(.headline).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
+  private func logbook(_ snapshot: GarageSnapshot) -> some View {
+    VStack(alignment: .leading, spacing: Spacing.xs) {
+      SectionHeader("Logbook") {
+        NavigationLink("See all") { ServiceHistoryScreen(model: model, vehicleID: snapshot.vehicleID) }
+          .font(.subheadline.weight(.semibold))
+          .tint(.accentText)
+          .accessibilityIdentifier("logbook.all")
+      }
       if snapshot.recentServices.isEmpty {
-        Text("No services recorded yet.")
+        Text("No services recorded yet. Saved services appear here with their stamp.")
           .font(.subheadline)
           .foregroundStyle(.inkSecondary)
           .padding(.vertical, Spacing.s)
       }
       ForEach(snapshot.recentServices) { record in
-        RecordRow(record: record)
+        NavigationLink {
+          ServiceDetailScreen(model: model, vehicleID: snapshot.vehicleID, record: record)
+        } label: {
+          RecordRow(record: record)
+        }
+        .buttonStyle(.plain)
         if record.id != snapshot.recentServices.last?.id { Divider() }
       }
     }
+  }
+}
+
+/// A bold section title with an optional action on the right.
+struct SectionHeader<Trailing: View>: View {
+  var title: LocalizedStringResource
+  var trailing: Trailing
+
+  init(_ title: LocalizedStringResource, @ViewBuilder trailing: () -> Trailing) {
+    self.title = title
+    self.trailing = trailing()
+  }
+
+  var body: some View {
+    HStack(alignment: .firstTextBaseline) {
+      Text(title)
+        .font(.title3.weight(.bold).width(.expanded))
+        .foregroundStyle(.ink)
+        .accessibilityAddTraits(.isHeader)
+      Spacer(minLength: Spacing.s)
+      trailing
+    }
+  }
+}
+
+extension SectionHeader where Trailing == EmptyView {
+  init(_ title: LocalizedStringResource) {
+    self.init(title) { EmptyView() }
+  }
+}
+
+/// Which vehicle is showing, when there is more than one. Decoration only: the picker and swipe do the work.
+private struct PageDots: View {
+  var count: Int
+  var current: Int
+
+  var body: some View {
+    HStack(spacing: Spacing.xs) {
+      ForEach(0..<count, id: \.self) { index in
+        Capsule()
+          .fill(index == current ? Color.ink : Color.hairline.opacity(0.4))
+          .frame(width: index == current ? 18 : 6, height: 6)
+      }
+    }
+    .frame(maxWidth: .infinity)
+    .animation(MotionToken.micro.animation, value: current)
+    .accessibilityHidden(true)
+  }
+}
+
+/// The vehicle menu shared by every tab: pick a vehicle, add one, or edit the current one.
+struct VehiclePicker: View {
+  var model: GarageModel
+  var selection: Binding<UUID>
+  var identifier: String
+  var add: () -> Void
+  var edit: () -> Void
+
+  var body: some View {
+    Menu {
+      Picker("Vehicle", selection: selection) {
+        ForEach(model.snapshots) { vehicle in
+          Text(vehicle.info.name).tag(vehicle.vehicleID)
+        }
+      }
+      Divider()
+      Button("Add vehicle", systemImage: "plus", action: add)
+      Button("Edit vehicle", systemImage: "pencil", action: edit)
+    } label: {
+      HStack(spacing: Spacing.xxs) {
+        Text("Vehicles")
+        Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+      }
+    }
+    .tint(.ink)  // orange on bar glass measures 3.9 to 1
+    .accessibilityLabel(Text("Vehicle: \(model.selected?.info.name ?? "")"))
+    .accessibilityIdentifier(identifier)
   }
 }
