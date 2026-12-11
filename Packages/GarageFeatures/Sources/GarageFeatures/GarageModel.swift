@@ -78,6 +78,30 @@ public final class GarageModel {
     return event
   }
 
+  /// Saves several records in order, such as a new vehicle with its first reading and tasks.
+  /// Each draft has a fixed identifier, so running this again after a failure skips what was already stored.
+  public func saveAll(_ drafts: [EventDraft]) async throws {
+    for draft in drafts { try await save(draft) }
+  }
+
+  /// Pauses, stops or resumes tracking a task. History stays as it is.
+  public func change(_ taskID: UUID, to change: TaskStatusChange.Change, for vehicleID: UUID) async throws {
+    try await save(draft(vehicleID, .taskStatus(TaskStatusChange(taskID: taskID, change: change))))
+  }
+
+  /// Removes a record from every view by appending a tombstone that supersedes it. The record itself
+  /// stays in the ledger, so the hash chain is unbroken.
+  public func remove(_ eventID: UUID, for vehicleID: UUID, reason: String = "") async throws {
+    var tombstone = draft(vehicleID, .tombstone(Tombstone(reason: reason)))
+    tombstone.supersedes = eventID
+    try await save(tombstone)
+  }
+
+  private func draft(_ vehicleID: UUID, _ payload: EventPayload) -> EventDraft {
+    let zone = snapshots.first { $0.vehicleID == vehicleID }?.info.homeZoneID ?? TimeZone.current.identifier
+    return EventDraft(vehicleID: vehicleID, payload: payload, occurredAt: now(), zoneID: zone)
+  }
+
   private func currentStore() async throws -> any LedgerStore {
     if let store { return store }
     let opened = try await openStore()

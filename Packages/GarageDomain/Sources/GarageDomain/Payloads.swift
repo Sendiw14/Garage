@@ -4,6 +4,11 @@ public enum BodyType: String, Codable, Sendable, CaseIterable {
   case sedan, hatchback
 }
 
+/// The color the owner picked for the poster car. Named after the swatch, never a maker's paint code.
+public enum VehiclePaint: String, Codable, Sendable, CaseIterable {
+  case signal, carbon, chalk, cobalt, racing, sand, cherry, slate
+}
+
 public struct VehicleInfo: Codable, Hashable, Sendable {
   public var name: String
   public var bodyType: BodyType
@@ -11,13 +16,20 @@ public struct VehicleInfo: Codable, Hashable, Sendable {
   public var homeZoneID: String
   /// Sample data is always labeled in the interface.
   public var isSample: Bool
+  /// Optional, so records written before paint existed keep their exact bytes and hashes:
+  /// a nil value is left out of the encoding.
+  public var paint: VehiclePaint?
 
-  public init(name: String, bodyType: BodyType, distanceUnit: DistanceUnit, homeZoneID: String, isSample: Bool = false) {
+  public init(
+    name: String, bodyType: BodyType, distanceUnit: DistanceUnit, homeZoneID: String, isSample: Bool = false,
+    paint: VehiclePaint? = nil
+  ) {
     self.name = name
     self.bodyType = bodyType
     self.distanceUnit = distanceUnit
     self.homeZoneID = homeZoneID
     self.isSample = isSample
+    self.paint = paint
   }
 }
 
