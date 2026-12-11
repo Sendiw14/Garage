@@ -17,14 +17,18 @@ public final class GarageModel {
   @ObservationIgnored private let openStore: @Sendable () async throws -> any LedgerStore
   @ObservationIgnored private let defaults: UserDefaults
   @ObservationIgnored public let now: () -> Date
+  /// The owner's cut-out photos, kept on the device beside the ledger.
+  @ObservationIgnored public let photos: VehiclePhotos
 
   private static let selectionKey = "garage.selectedVehicle"
 
   public init(
     openStore: @escaping @Sendable () async throws -> any LedgerStore,
-    now: @escaping () -> Date = { Date() }, defaults: UserDefaults = .standard
+    now: @escaping () -> Date = { Date() }, defaults: UserDefaults = .standard,
+    photos: VehiclePhotos = VehiclePhotos()
   ) {
     self.openStore = openStore
+    self.photos = photos
     self.now = now
     self.defaults = defaults
   }

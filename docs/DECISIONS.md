@@ -64,6 +64,9 @@ Each entry records a choice the plan left open, or a place where the build diffe
 | D-39 | The app gets a two-tab shell now, Garage and Care, and no tab for features that do not exist yet. | Every tab must work; fuel, expenses, drives and the vault need domain events that are not built. |
 | D-40 | A new vehicle is offered six common starter tasks, four chosen by default, with no baseline. They show as unknown until the owner says when each was last done. | A fresh install is usable at once without inventing a maker's schedule or claiming anything is due. |
 | D-41 | Deleting a service appends a tombstone that supersedes it. The record stays in the ledger and the hash chain is unchanged. | The ledger is append-only (D-series domain rules). |
+| D-42 | Body types grow to seven generic shapes (sedan, hatchback, SUV, wagon, coupe, pickup, van), added at the end of the enum. | Owners asked for their kind of car; generic shapes need no carmaker licence, and old records decode unchanged. |
+| D-43 | The owner's photo is cut out on the device and kept as a file beside the ledger, not in it. | A photo is decoration; keeping it out of the ledger keeps hashes and sync small, and nothing leaves the phone. |
+| D-44 | 3D models are generic and unbranded, one per body type, recoloured in the owner's paint; a missing model falls back to the drawing. | Branded models need each carmaker's approval for app use. Bought models must be stored encrypted (CGTrader Royalty Free licence). |
 
 ## Security target (plan 12.4)
 

@@ -107,6 +107,7 @@ private enum GarageSheet: Identifiable {
   case addVehicle
   case editVehicle(GarageSnapshot)
   case addTask(GarageSnapshot)
+  case showroom(GarageSnapshot)
 
   var id: String {
     switch self {
@@ -115,6 +116,7 @@ private enum GarageSheet: Identifiable {
     case .addVehicle: "addVehicle"
     case .editVehicle(let vehicle): "editVehicle-\(vehicle.vehicleID)"
     case .addTask(let vehicle): "addTask-\(vehicle.vehicleID)"
+    case .showroom(let vehicle): "showroom-\(vehicle.vehicleID)"
     }
   }
 }
@@ -158,6 +160,8 @@ struct GarageScreen: View {
         case .addVehicle: VehicleSheet(model: model)
         case .editVehicle(let vehicle): VehicleSheet(model: model, editing: vehicle)
         case .addTask(let vehicle): TaskSheet(model: model, vehicle: vehicle)
+        case .showroom(let vehicle):
+          CarShowroom(name: vehicle.info.name, bodyType: vehicle.info.bodyType, paint: vehicle.info.paint ?? .signal)
         }
       }
       .sensoryFeedback(.selection, trigger: model.selected?.vehicleID)
@@ -225,19 +229,25 @@ struct GarageScreen: View {
 
   private func subtitle(_ info: VehicleInfo) -> String {
     let paint = String(localized: (info.paint ?? .signal).title)
-    return String(localized: "\(info.bodyType.title.localizedCapitalized) · \(paint)")
+    return String(localized: "\(info.bodyType.leadingTitle) · \(paint)")
   }
 
   private func stage(_ snapshot: GarageSnapshot, evaluations: [TaskEvaluation], readout: HeroReadout) -> some View {
     let paint = snapshot.info.paint ?? .signal
     return VStack(spacing: Spacing.s) {
       ZStack {
-        PosterCar(bodyType: snapshot.info.bodyType, paint: paint, markers: Markers.states(for: evaluations))
-          .id(snapshot.vehicleID)
-          .transition(switchTransition)
-          .padding(.horizontal, Spacing.s)
-          .padding(.top, Spacing.xl)
-          .padding(.bottom, Spacing.m)
+        Group {
+          if let photo = model.photos.image(for: snapshot.vehicleID) {
+            LiftedPhoto(image: photo).frame(maxHeight: 200)
+          } else {
+            PosterCar(bodyType: snapshot.info.bodyType, paint: paint, markers: Markers.states(for: evaluations))
+          }
+        }
+        .id(snapshot.vehicleID)
+        .transition(switchTransition)
+        .padding(.horizontal, Spacing.s)
+        .padding(.top, Spacing.xl)
+        .padding(.bottom, Spacing.m)
       }
       .frame(maxWidth: .infinity)
       .frame(minHeight: typeSize.isAccessibilitySize ? 200 : 220)
@@ -259,7 +269,11 @@ struct GarageScreen: View {
         }
         Button("Update odometer") { sheet = .odometer(snapshot.vehicleID) }
         Button("Add service") { sheet = .service(snapshot.vehicleID, preselected: nil) }
+        if CarModels.has(snapshot.info.bodyType) {
+          Button("View in 3D") { sheet = .showroom(snapshot) }
+        }
       }
+      .overlay(alignment: .topTrailing) { showroomButton(snapshot) }
       .accessibilityIdentifier("hero.drawing")
       .contentShape(.rect)
       .simultaneousGesture(swipe)
@@ -267,6 +281,25 @@ struct GarageScreen: View {
       if model.snapshots.count > 1 {
         PageDots(count: model.snapshots.count, current: model.selectedIndex)
       }
+    }
+  }
+
+  @ViewBuilder
+  private func showroomButton(_ snapshot: GarageSnapshot) -> some View {
+    if CarModels.has(snapshot.info.bodyType) {
+      Button {
+        sheet = .showroom(snapshot)
+      } label: {
+        Label("3D", systemImage: "rotate.3d")
+          .font(.footnote.weight(.semibold))
+          .padding(.horizontal, Spacing.s)
+          .frame(minHeight: Touch.minimum)
+      }
+      .buttonStyle(.glass)
+      .tint(.ink)
+      .padding(Spacing.s)
+      .accessibilityHidden(true)
+      .accessibilityIdentifier("hero.showroom")
     }
   }
 

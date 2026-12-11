@@ -74,10 +74,18 @@ enum Markers {
 }
 
 extension BodyType {
+  /// The title with only its first letter raised, so "SUV" stays "SUV" at the start of a line.
+  var leadingTitle: String { title.prefix(1).uppercased() + title.dropFirst() }
+
   var title: String {
     switch self {
     case .sedan: String(localized: "sedan")
     case .hatchback: String(localized: "hatchback")
+    case .suv: String(localized: "SUV", comment: "Body type: sport utility vehicle.")
+    case .wagon: String(localized: "wagon", comment: "Body type: estate car with a long roof.")
+    case .coupe: String(localized: "coupe", comment: "Body type: two-door car.")
+    case .pickup: String(localized: "pickup", comment: "Body type: pickup truck with an open load bed.")
+    case .van: String(localized: "van", comment: "Body type: van or people carrier.")
     }
   }
 }

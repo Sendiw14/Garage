@@ -56,6 +56,9 @@ The branch `redesign/stage-1` holds a first stage of the full redesign the owner
 Care tabs, add and edit vehicle and task, task detail, service and odometer history. It was written without
 Xcode and has not been built. See [REDESIGN](REDESIGN.md) for what changed and the Mac checks it needs.
 
+`redesign/stage-2` builds on it with seven body types, the owner's cut-out photo and a 3D showroom (sedan model
+only so far). Also not yet built; see the stage 2 part of [REDESIGN](REDESIGN.md).
+
 ## How to resume
 
 1. Run `xcodegen generate`, then `Scripts/ci.sh`. It should print "CI passed".

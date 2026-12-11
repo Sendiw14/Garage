@@ -11,6 +11,16 @@
       "approval": "pending owner review"
     },
     {
+      "file": "Packages/GarageFeatures/Sources/GarageFeatures/Resources/Cars/sedan.usdz",
+      "source": "Scripts/blender_archetype.py (copy of Assets/models/sedan_blockout.usdz)",
+      "author": "GARAGE project",
+      "date": "2026-12-11",
+      "tools": "Blender 5.2.3 LTS",
+      "license": "Original work; no third-party material",
+      "derivative": false,
+      "approval": "pending owner review"
+    },
+    {
       "file": "Packages/GarageMotion/Sources/GarageMotion/Resources/tick.wav",
       "source": "Scripts/make_sounds.py",
       "author": "GARAGE project",

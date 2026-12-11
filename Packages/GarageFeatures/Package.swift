@@ -13,6 +13,7 @@ let package = Package(
   targets: [
     .target(
       name: "GarageFeatures", dependencies: ["GarageDomain", "GarageDesign", "GarageMotion", "GarageGraphics"],
+      resources: [.copy("Resources/Cars")],
       swiftSettings: [
         .defaultIsolation(MainActor.self),
         .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
