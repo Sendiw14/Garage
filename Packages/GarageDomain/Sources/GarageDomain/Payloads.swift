@@ -1,7 +1,8 @@
 import Foundation
 
+/// Generic shapes, never a particular model. New cases go at the end; stored values decode as before.
 public enum BodyType: String, Codable, Sendable, CaseIterable {
-  case sedan, hatchback
+  case sedan, hatchback, suv, wagon, coupe, pickup, van
 }
 
 /// The color the owner picked for the poster car. Named after the swatch, never a maker's paint code.

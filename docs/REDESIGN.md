@@ -31,3 +31,47 @@ Not in this stage: fuel, expenses, drives, documents and widgets. They need new 
 4. Update the UI tests for the tab shell (the vehicle picker and quick-add identifiers are kept).
 5. `Scripts/ci.sh` should print "CI passed". New tests: `RedesignTests` and `VehiclePaintTests`.
 6. Look at every screen in light, dark, largest text and Reduce Motion, on a device if you can.
+
+# Redesign, stage 2: real-looking cars
+
+Branch `redesign/stage-2`, built on stage 1. Also written on 2026-12-11 without Xcode, so **nothing here has been
+compiled, run or tested yet**.
+
+## What changed
+
+- **Seven body types.** SUV, wagon, coupe, pickup and van join sedan and hatchback, each with its own drawn side
+  view. New cases go at the end of `BodyType`, so stored records decode as before. The body picker is now a list.
+- **Your own photo (Studio-Lift).** Add or edit vehicle has a Photo section. The owner picks a photo, Vision cuts
+  the car out of the background on the phone (`StudioLift`, off the main actor), and the cut-out replaces the
+  drawing on the garage screen and in the sheet. Photos are PNG files in Application Support under
+  `Garage/VehiclePhotos`, keyed by vehicle, with complete file protection. They are not in the ledger, so hashes
+  are untouched. No photo-library permission string is needed, because `PhotosPicker` runs out of process.
+- **3D showroom.** A "3D" button on the garage hero opens `CarShowroom`: a RealityKit view with orbit controls,
+  the car repainted in the owner's paint with a clear-coat metallic finish, a key light and grounding shadows.
+  It loads `<bodyType>.usdz` from `GarageFeatures/Resources/Cars`. Only `sedan.usdz` is there now (a copy of the
+  original Blender block-out), so the button shows only for sedans; every other body type keeps the drawing.
+  Parts whose name ends in `_Paint` take the paint.
+
+## Shortlist of 3D models (nothing bought)
+
+| Pack | Price | Body types | Detail | Licence | Fit |
+| --- | --- | --- | --- | --- | --- |
+| CGTrader, "Generic Passenger Car With Interior" (3d-disco) | $89 | all seven (van as minivan), plus compact and off-road | 7k to 12k polygons each, PBR 2K, interior | Royalty Free | Recommended |
+| CGTrader, "Generic Passenger Car Lowpoly" pack | $69 | the same set | 4k to 7.5k polygons, no interior, opaque glass | Royalty Free | Cheaper, plainer |
+| TurboSquid, "Generic Cars Collection" | $349 | no wagon, coupe or van | 100k to 555k polygons | Editorial only, shows a Toyota mark | Ruled out |
+
+CGTrader's Royalty Free licence allows use inside an app only as an "Incorporated Product": the model must not be
+extractable, and the buyer must take reasonable steps to stop users getting the file, such as encrypting it. So
+before shipping bought models, store them encrypted in the bundle and decrypt them into memory or a temporary
+file at load time. Neither pack offers USDZ; convert GLB or FBX with Reality Converter on a Mac, and rename the
+body-paint parts to end in `_Paint`. Add each file to `Assets/manifest.json` with its licence.
+
+## What needs a Mac for stage 2
+
+1. Build. Likely spots: `VNGenerateForegroundInstanceMaskRequest` may warn as deprecated on the iOS 26 SDK (warnings
+   fail the build; switch to `GenerateForegroundInstanceMaskRequest` if so), `PhysicallyBasedMaterial` clear-coat
+   initialisers, `realityViewCameraControls(.orbit)` and `.buttonStyle(.glass)`.
+2. Sync strings as in stage 1; the Photo section, 3D showroom and new body type names add keys.
+3. Re-record golden images: `blueprint` now runs for seven body types.
+4. On a device: pick a car photo, check the cut-out and that it survives relaunch; open the sedan in 3D and turn it.
+5. New tests: `StageTwoTests`.

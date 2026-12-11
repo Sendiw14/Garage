@@ -29,6 +29,22 @@ nonisolated struct VehicleProfile {
     case .hatchback:
       (rearEnd, frontEnd, rearAxle, frontAxle, wheelRadius) = (52, 360, 104, 296, 25)
       (beltline, roof, roofRear, roofFront, windscreenBase, rearGlassBase, tailTop) = (72, 30, 92, 214, 268, 68, 76)
+    case .suv:
+      (rearEnd, frontEnd, rearAxle, frontAxle, wheelRadius) = (24, 380, 96, 306, 29)
+      (beltline, roof, roofRear, roofFront, windscreenBase, rearGlassBase, tailTop) = (66, 18, 60, 222, 276, 40, 58)
+    case .wagon:
+      (rearEnd, frontEnd, rearAxle, frontAxle, wheelRadius) = (16, 384, 92, 306, 25)
+      (beltline, roof, roofRear, roofFront, windscreenBase, rearGlassBase, tailTop) = (72, 32, 44, 222, 276, 30, 60)
+    case .coupe:
+      (rearEnd, frontEnd, rearAxle, frontAxle, wheelRadius) = (30, 380, 100, 306, 25)
+      (beltline, roof, roofRear, roofFront, windscreenBase, rearGlassBase, tailTop) = (74, 40, 148, 226, 282, 64, 74)
+    case .pickup:
+      // The tail line runs flat to the cab: that is the load bed.
+      (rearEnd, frontEnd, rearAxle, frontAxle, wheelRadius) = (14, 388, 84, 318, 28)
+      (beltline, roof, roofRear, roofFront, windscreenBase, rearGlassBase, tailTop) = (68, 22, 170, 236, 284, 166, 70)
+    case .van:
+      (rearEnd, frontEnd, rearAxle, frontAxle, wheelRadius) = (20, 382, 86, 316, 26)
+      (beltline, roof, roofRear, roofFront, windscreenBase, rearGlassBase, tailTop) = (70, 12, 44, 264, 322, 34, 24)
     }
   }
 
